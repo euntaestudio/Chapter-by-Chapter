@@ -1,6 +1,6 @@
 {
-  "name": "Bible Reading Pace",
-  "short_name": "Bible Pace",
+  "name": "Chap by Chap",
+  "short_name": "Chap by Chap",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
