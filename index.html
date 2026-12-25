@@ -644,8 +644,10 @@ main{padding-left:12px!important;padding-right:12px!important}
 main{padding-bottom:calc(83px + env(safe-area-inset-bottom,0px))}
 .top{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--line)!important}
 /* 공통사항 반영 (2026.12.25) */
+.pdl{row-gap:0!important;align-items:baseline}.pdl dt,.pdl dd{line-height:2!important}
+#plpc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}#plpc:empty{display:none}#plpc .pchip{width:auto;padding:0 12px;background:var(--bg);border:1px solid var(--line2);color:var(--ink)}#plpc .pchip.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
 .cm2{justify-content:flex-start!important;gap:0}.cm2 .cma{width:36px;height:36px;flex:none;display:grid;place-items:center;padding:0}
-.cm2 #pm{margin-left:-14px}.cm2 #mt{margin-left:-4px}.cm2 #nm{margin-left:-6.5px}html[lang=en] .cm2 #nm{margin-left:-3.5px}
+.cm2{justify-content:space-between!important}.cm2 .cma{color:var(--mute)}.cm2 #pm{margin-left:-14px}.cm2 #nm{margin-right:-15px}
 .cm2 .cma svg{transform:translateY(3.25px)}html[lang=en] .cm2 .cma svg{transform:translateY(2.5px)}
 #qsU .je,#qsR .je{transform:translateY(3px)}#vp .bsec .je{transform:translateY(-1.75px)}
 #plpb .psc{margin:0!important;padding:18px 0 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
@@ -654,8 +656,8 @@ main{padding-bottom:calc(83px + env(safe-area-inset-bottom,0px))}
 #pop .vt,#pop .ve{font-size:18px!important}
 #pop .ve{color:var(--ink)!important;margin:21.5px 0 0!important;padding-top:18.5px;border-top:2px solid var(--line)}
 #pop .vr{font-size:15px!important;line-height:1.5!important;font-weight:400!important;font-family:"Lora","Gowun Dodum",sans-serif!important}
-#pop .vr1{margin-top:7px}#pop .vr1:empty{display:none}
-#pop .sft{border-top:0!important;padding-top:0!important;margin-top:10px!important;align-items:center!important}
+#pop .vr1{margin-top:17px}#pop .vr1:empty{display:none}
+#pop .sft{border-top:0!important;padding-top:0!important;margin-top:0!important;align-items:center!important}
 #pop .cross{background:var(--bg)!important}
 
 #inft.c1{text-align:center}
@@ -902,7 +904,9 @@ function sheetDrag(el,close){const c=el.querySelector(".card");let y0=null,dy=0;
  c.addEventListener("touchend",()=>{if(y0===null)return;y0=null;c.style.transition="";c.style.transform="";if(dy>80)close()})}
 const rsp=document.getElementById("rsp"),closeRs=()=>rsp.classList.remove("on");
 sheetDrag(pop,()=>closePop());sheetDrag(rsp,closeRs);const plp=document.getElementById("plp"),closePlp=()=>plp.classList.remove("on");sheetDrag(plp,closePlp);plp.addEventListener("click",e=>{if(e.target===plp){closePlp();return}const b=e.target.closest("[data-rc],[data-edit],[data-del],[data-set]");if(!b)return;const a=["rc","edit","del","set"].find(k=>k in b.dataset);closePlp();const t=document.querySelector(`#pcs [data-${a}="${b.dataset[a]}"]`);if(t)t.click();if(a==="set")setTimeout(()=>{try{renderQ()}catch(e){}},0)});
-document.addEventListener("click",e=>{if(!e.target.closest("#qpn1"))return;renderPlan();const c=document.querySelector(`#pcs section[data-id="${QID}"]`);if(!c)return;const k=c.cloneNode(true);k.querySelectorAll(".grip").forEach(x=>x.remove());const b=document.getElementById("plpb");b.innerHTML="";b.appendChild(k);plp.classList.add("on")});
+function openPlp(){renderPlan();const mp=PACES.find(x=>linked(x))||PACES.find(x=>x.id===QID);const c=mp&&document.querySelector(`#pcs section[data-id="${mp.id}"]`);if(!c)return;const k=c.cloneNode(true);k.querySelectorAll(".grip").forEach(x=>x.remove());const b=document.getElementById("plpb");b.innerHTML="";b.appendChild(k);
+ plp.classList.add("on")}
+document.addEventListener("click",e=>{if(e.target.closest("#qpn1")){e.stopPropagation();openPlp()}},true);
 const docp=document.getElementById("docp"),closeDoc=()=>docp.classList.remove("on");sheetDrag(docp,closeDoc);docp.addEventListener("click",e=>{if(e.target===docp)closeDoc()});
 rsp.addEventListener("click",e=>{if(e.target===rsp)closeRs()});
 document.getElementById("rsn").onclick=closeRs;document.getElementById("rsy").onclick=()=>{closeRs();doReset()};
@@ -1006,7 +1010,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.115",CONTACT="euntaestudio@gmail.com";
+const APPV="0.116",CONTACT="euntaestudio@gmail.com";
 function applyBar(){}
 let vtn=0,vtt;const VF=document.getElementById("appv");VF.addEventListener("touchend",e=>{e.preventDefault();devTap()},{passive:false});VF.addEventListener("click",devTap);function devTap(){vtn++;clearTimeout(vtt);vtt=setTimeout(()=>{vtn=0},2000);if(vtn>=7){vtn=0;ST.dev=!ST.dev;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}applySt();showNote(tr(ST.dev?"dev_on":"dev_off"))}}
 document.getElementById("appv").textContent="ver "+APPV+(ST.dev?"  ·  "+tr("dev_lbl"):"");
@@ -1267,7 +1271,7 @@ function renderPlan(){
  const DT=[tr("pd_per"),tr("pd_rng"),tr("pd_frq"),tr("pd_amt"),tr("pd_ord")];
  document.getElementById("pcs").innerHTML=PACES.map((p,i)=>{const L=paceLines(p),lk=linked(p),v=pctOf(p),st=planMsg(p);
   const rows=L.map((t,j)=>j===L.wide?`<dt>${tr("pd_tgt")}</dt><dd>${t}</dd>`:`<dt>${DT[j]||""}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
-  return `<section class="psc pl2" data-id="${p.id}"><div class="pth2"><span class="pno lt">${String(i+1).padStart(2,"0")}</span><h2>${escH(paceTitle(p,i))}</h2><button class="pchip${lk?" on":""}" data-set="${p.id}" aria-pressed="${!!p.main}" aria-label="${p.main?tr("main_off"):tr("main_on")}">${lk?tr("lk_on"):tr("lk_off")}</button>${multi?`<button class="ib grip" data-drag="${p.id}" aria-label="${tr("drag")}">${ICG}</button>`:""}</div><dl class="pdl">${rows}</dl><div class="pbar${lk?"":" off"}"><i style="width:${v}%"></i></div><div class="pst"><span>${st}</span><span class="lt${lk?" on":""}">${v.toFixed(1)}%</span></div><div class="pft"><div><button class="plk" data-rc="${p.id}">${tr("rc_s")}</button><i></i><button class="plk" data-edit="${p.id}">${tr("edit")}</button><i></i><button class="plk del" data-del="${p.id}">${tr("del")}</button></div></div></section>`}).join("");
+  return `<section class="psc pl2" data-id="${p.id}"><div class="pth2"><span class="pno lt">${String(i+1).padStart(2,"0")}</span><h2>${escH(paceTitle(p,i))}</h2><button class="pchip${lk?" on":""}" data-set="${p.id}" aria-pressed="${!!p.main}" aria-label="${p.main?tr("main_off"):tr("main_on")}">${tr("lk_on")}</button>${multi?`<button class="ib grip" data-drag="${p.id}" aria-label="${tr("drag")}">${ICG}</button>`:""}</div><dl class="pdl">${rows}</dl><div class="pbar${lk?"":" off"}"><i style="width:${v}%"></i></div><div class="pst"><span>${st}</span><span class="lt${lk?" on":""}">${v.toFixed(1)}%</span></div><div class="pft"><div><button class="plk" data-rc="${p.id}">${tr("rc_s")}</button><i></i><button class="plk" data-edit="${p.id}">${tr("edit")}</button><i></i><button class="plk del" data-del="${p.id}">${tr("del")}</button></div></div></section>`}).join("");
 }
 let HIST=[],LASTP=null,HT=0,UNDOING=false;
 function fillPl(){
