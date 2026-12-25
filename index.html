@@ -644,6 +644,20 @@ main{padding-left:12px!important;padding-right:12px!important}
 main{padding-bottom:calc(83px + env(safe-area-inset-bottom,0px))}
 .top{bottom:calc(64px + env(safe-area-inset-bottom,0px))!important;background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:1px solid var(--line)!important}
 /* 공통사항 반영 (2026.12.25) */
+.cm2{justify-content:flex-start!important;gap:0}.cm2 .cma{width:36px;height:36px;flex:none;display:grid;place-items:center;padding:0}
+.cm2 #pm{margin-left:-14px}.cm2 #mt{margin-left:-4px}.cm2 #nm{margin-left:-6.5px}html[lang=en] .cm2 #nm{margin-left:-3.5px}
+.cm2 .cma svg{transform:translateY(3.25px)}html[lang=en] .cm2 .cma svg{transform:translateY(2.5px)}
+#qsU .je,#qsR .je{transform:translateY(3px)}#vp .bsec .je{transform:translateY(-1.75px)}
+#plpb .psc{margin:0!important;padding:18px 0 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+
+/* 오늘의 말씀 3-1 (디자인팀, 2026.12.20 값): 한글 18 · 출처 15 / 선 2 / 영어 18 · 출처 15 */
+#pop .vt,#pop .ve{font-size:18px!important}
+#pop .ve{color:var(--ink)!important;margin:21.5px 0 0!important;padding-top:18.5px;border-top:2px solid var(--line)}
+#pop .vr{font-size:15px!important;line-height:1.5!important;font-weight:400!important;font-family:"Lora","Gowun Dodum",sans-serif!important}
+#pop .vr1{margin-top:7px}#pop .vr1:empty{display:none}
+#pop .sft{border-top:0!important;padding-top:0!important;margin-top:10px!important;align-items:center!important}
+#pop .cross{background:var(--bg)!important}
+
 #inft.c1{text-align:center}
 #docp .card{height:92vh;height:92dvh;max-height:none}
 .doct{padding:6px 0 0;font-size:15px;line-height:1.5;color:var(--ink);word-break:keep-all}
@@ -662,7 +676,7 @@ html,body{overscroll-behavior:none}
 .j2,.j4{white-space:nowrap;overflow:hidden}.j4{height:24px;line-height:24px!important;font-size:20px}.j2{height:18px;line-height:18px!important;min-height:0!important;font-size:15px}
 .jpn,.hlk,.jgo,#vp .bgo,.plk,.pchip,.qg6 .chip,.jmo{font-size:15px!important}
 .jpn,.hlk,.jmo{color:var(--acc)!important}
-.jpn1{color:var(--mute)!important}
+.jpn1{color:var(--acc)!important;cursor:pointer!important}
 #spl{position:fixed;inset:0;z-index:999;background:#F7F6F3;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .3s ease;font-family:"Lora","Gowun Dodum",sans-serif}
 #spl.out{opacity:0;pointer-events:none}
 #spl .sl1{display:flex;align-items:center;gap:12px;font-size:36px;line-height:1.2;font-weight:600;color:#1D1D1F;letter-spacing:0}
@@ -684,7 +698,7 @@ html,body{overscroll-behavior:none}
 </div>
 <div id="vc" hidden>
 <div class="hd"><span class="hn">CALENDAR</span><button class="hlk lt" id="yr" aria-haspopup="dialog"><span id="yt"></span></button></div>
-<div class="cmh"><button class="cmt" id="mt" aria-haspopup="dialog"></button><span class="cnv"><button class="ib" id="pm" aria-label="이전 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg></button><button class="ib" id="nm" aria-label="다음 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button></span></div>
+<div class="cmh cm2"><button class="ib cma" id="pm" aria-label="이전 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10 4-4 4 4 4"/></svg></button><button class="cmt" id="mt" aria-haspopup="dialog"></button><button class="ib cma" id="nm" aria-label="다음 달"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></button></div>
 <div class="wd" id="wd"></div>
 <div class="cal" id="cal"></div>
 <p class="fnote calh" data-t="cal_hint"></p>
@@ -738,8 +752,8 @@ html,body{overscroll-behavior:none}
 </div><p class="fnote" data-t="fnote">플랜은 언제든 돌아와 수정할 수 있어요.</p></div></div>
 </main>
 <button class="top" id="top" aria-label="맨 위로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-<div class="pop sh2" id="pop" role="dialog" aria-modal="true" aria-labelledby="pdh"><div class="card"><i class="grab"></i><div class="shd"><span class="lt" id="pdh">VERSE OF THE DAY</span><span class="pdate lt" id="pd"></span></div><p class="vt" id="vt"></p><p class="ve" id="ve"></p><div class="sft"><div class="vr" id="vr"></div><button class="cross" id="cx" aria-label="읽음 표시"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v6h6v4h-6v8h-4v-8H4V9h6z"/></svg></button></div></div></div>
-<div class="pop sh2" id="docp" role="dialog" aria-modal="true" aria-labelledby="doch"><div class="card"><i class="grab"></i><div class="shd"><span class="lt" id="doch"></span><span class="pdate lt" id="docd"></span></div><div class="doct" id="doct"></div></div></div><div class="pop sh2" id="rsp" role="alertdialog" aria-modal="true" aria-labelledby="rsq"><div class="card"><i class="grab"></i><div class="shd"><span class="lt rsh">RESET</span></div><h2 class="rsq" id="rsq" data-t="rst_q"></h2><p class="rsb" id="rsb"></p><button class="sbtn dng" id="rsy" data-t="rst_ok"></button><button class="sbtn" id="rsn" data-t="cancel"></button></div></div>
+<div class="pop sh2" id="pop" role="dialog" aria-modal="true" aria-labelledby="pdh"><div class="card"><i class="grab"></i><div class="shd"><span class="lt" id="pdh">VERSE OF THE DAY</span><span class="pdate lt" id="pd"></span></div><p class="vt" id="vt"></p><div class="vr vr1" id="vr1"></div><p class="ve" id="ve"></p><div class="sft"><div class="vr" id="vr"></div><button class="cross" id="cx" aria-label="읽음 표시"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v6h6v4h-6v8h-4v-8H4V9h6z"/></svg></button></div></div></div>
+<div class="pop sh2" id="docp" role="dialog" aria-modal="true" aria-labelledby="doch"><div class="card"><i class="grab"></i><div class="shd"><span class="lt" id="doch"></span><span class="pdate lt" id="docd"></span></div><div class="doct" id="doct"></div></div></div><div class="pop sh2" id="plp" role="dialog" aria-modal="true" aria-labelledby="plph"><div class="card"><i class="grab"></i><div class="shd"><span class="lt" id="plph">READING PLAN</span></div><div id="plpb"></div></div></div><div class="pop sh2" id="rsp" role="alertdialog" aria-modal="true" aria-labelledby="rsq"><div class="card"><i class="grab"></i><div class="shd"><span class="lt rsh">RESET</span></div><h2 class="rsq" id="rsq" data-t="rst_q"></h2><p class="rsb" id="rsb"></p><button class="sbtn dng" id="rsy" data-t="rst_ok"></button><button class="sbtn" id="rsn" data-t="cancel"></button></div></div>
 <div class="pop" id="pk" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="card"><div class="pdate" id="pkt"></div><div id="pkb"></div></div></div>
 <div class="pop alert s" id="cf" role="alertdialog" aria-modal="true" aria-labelledby="cft"><div class="card"><p class="vt" id="cft" data-t="del_q">이 플랜을 삭제할까요?</p><div class="cfb"><button class="chip" id="cfn" data-t="cancel">취소</button><button class="chip dng" id="cfy" data-t="del">삭제</button></div></div></div>
 <div class="pop alert m vB" id="cvp" role="dialog" aria-modal="true" aria-labelledby="cvt"><div class="card"><button class="cvq" id="cvn" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><p class="vt" id="cvt" data-t="s_cv"></p><p class="rcd" data-t="cv_d"></p><div id="cvo"></div><div class="cvf"><button class="cvok" id="cvy"><span data-t="rc_ok">적용</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button></div></div></div>
@@ -835,7 +849,7 @@ const pad=n=>String(n).padStart(2,"0"),key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`
 const CHEV='<svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>';
 const CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 1h5v6.5H21v5h-6.5V23h-5V12.5H3v-5h6.5z"/></svg>';
 function renderCal(){
- document.getElementById("yt").textContent=cy;document.getElementById("mt").innerHTML=`<span>${mLab(cm)}</span><i class="cmv"><svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></i>`;
+ document.getElementById("yt").textContent=cy;document.getElementById("mt").innerHTML=`<span>${mLab(cm)}</span>`;
  document.getElementById("wd").innerHTML=WD.map((_,i)=>`<div${(i+WSV())%7?"":' class="su"'}>${WD[(i+WSV())%7]}</div>`).join("");
  const first=(new Date(cy,cm,1).getDay()-WSV()+7)%7,days=new Date(cy,cm+1,0).getDate(),t=key(now.getFullYear(),now.getMonth(),now.getDate());
  let h="<div></div>".repeat(first);
@@ -870,7 +884,7 @@ function showV(){const v=VERSES[vi],p=PRIM[ST.lang],s2=vdGet(),tk=++vtk,vt=docum
  vText(p,v).then(t=>{if(tk===vtk)vt.textContent=t});
  if(s2)vText(s2,v).then(t=>{if(tk===vtk)ve.textContent=t});
  const rf=c=>VER[c].l==="ko"?v[0]:v[1];
- document.getElementById("vr").innerHTML=!s2?`${rf(p)} (${vName(p)})`:VER[p].l===VER[s2].l?`${rf(p)} (${vName(p)} · ${vName(s2)})`:`${rf(p)} (${vName(p)})<br><span class="lt">${rf(s2)} (${vName(s2)})</span>`;
+ const two=s2&&VER[p].l!==VER[s2].l;document.getElementById("vr1").innerHTML=two?`${rf(p)} (${vName(p)})`:"";document.getElementById("vr").innerHTML=!s2?`${rf(p)} (${vName(p)})`:two?`<span class="lt">${rf(s2)} (${vName(s2)})</span>`:`${rf(p)} (${vName(p)} · ${vName(s2)})`;
  }
 function openDay(k){
  cur=k;const [y,m,d]=k.split("-").map(Number);
@@ -887,7 +901,9 @@ function sheetDrag(el,close){const c=el.querySelector(".card");let y0=null,dy=0;
  c.addEventListener("touchmove",e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);c.style.transform=`translateY(${dy}px)`;e.preventDefault()},{passive:false});
  c.addEventListener("touchend",()=>{if(y0===null)return;y0=null;c.style.transition="";c.style.transform="";if(dy>80)close()})}
 const rsp=document.getElementById("rsp"),closeRs=()=>rsp.classList.remove("on");
-sheetDrag(pop,()=>closePop());sheetDrag(rsp,closeRs);const docp=document.getElementById("docp"),closeDoc=()=>docp.classList.remove("on");sheetDrag(docp,closeDoc);docp.addEventListener("click",e=>{if(e.target===docp)closeDoc()});
+sheetDrag(pop,()=>closePop());sheetDrag(rsp,closeRs);const plp=document.getElementById("plp"),closePlp=()=>plp.classList.remove("on");sheetDrag(plp,closePlp);plp.addEventListener("click",e=>{if(e.target===plp){closePlp();return}const b=e.target.closest("[data-rc],[data-edit],[data-del],[data-set]");if(!b)return;const a=["rc","edit","del","set"].find(k=>k in b.dataset);closePlp();const t=document.querySelector(`#pcs [data-${a}="${b.dataset[a]}"]`);if(t)t.click();if(a==="set")setTimeout(()=>{try{renderQ()}catch(e){}},0)});
+document.addEventListener("click",e=>{if(!e.target.closest("#qpn1"))return;renderPlan();const c=document.querySelector(`#pcs section[data-id="${QID}"]`);if(!c)return;const k=c.cloneNode(true);k.querySelectorAll(".grip").forEach(x=>x.remove());const b=document.getElementById("plpb");b.innerHTML="";b.appendChild(k);plp.classList.add("on")});
+const docp=document.getElementById("docp"),closeDoc=()=>docp.classList.remove("on");sheetDrag(docp,closeDoc);docp.addEventListener("click",e=>{if(e.target===docp)closeDoc()});
 rsp.addEventListener("click",e=>{if(e.target===rsp)closeRs()});
 document.getElementById("rsn").onclick=closeRs;document.getElementById("rsy").onclick=()=>{closeRs();doReset()};
 cx.addEventListener("click",()=>{if(!cur)return;const k=cur;cur=null;
@@ -990,7 +1006,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.114",CONTACT="euntaestudio@gmail.com";
+const APPV="0.115",CONTACT="euntaestudio@gmail.com";
 function applyBar(){}
 let vtn=0,vtt;const VF=document.getElementById("appv");VF.addEventListener("touchend",e=>{e.preventDefault();devTap()},{passive:false});VF.addEventListener("click",devTap);function devTap(){vtn++;clearTimeout(vtt);vtt=setTimeout(()=>{vtn=0},2000);if(vtn>=7){vtn=0;ST.dev=!ST.dev;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}applySt();showNote(tr(ST.dev?"dev_on":"dev_off"))}}
 document.getElementById("appv").textContent="ver "+APPV+(ST.dev?"  ·  "+tr("dev_lbl"):"");
@@ -1133,7 +1149,7 @@ function renderQ(){
  const p=qcur();QID=p.id;
  const days=planDays(p);
  const pi=PACES.indexOf(p),pnm=escH(paceTitle(p,pi));
- const pcH=PACES.length>1?`<button class="jpn" id="qpn" aria-haspopup="listbox" aria-expanded="false"><span>${pnm}</span>${CHV(12)}</button><div class="qmenu" id="qmenu" role="listbox" hidden>${PACES.map((x,i)=>`<button role="option" data-q="${x.id}" aria-selected="${x.id===p.id}">${escH(paceTitle(x,i))}${x.id===p.id?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>':""}</button>`).join("")}</div>`:`<span class="jpn jpn1">${pnm}</span>`;
+ const pcH=PACES.length>1?`<button class="jpn" id="qpn" aria-haspopup="listbox" aria-expanded="false"><span>${pnm}</span>${CHV(12)}</button><div class="qmenu" id="qmenu" role="listbox" hidden>${PACES.map((x,i)=>`<button role="option" data-q="${x.id}" aria-selected="${x.id===p.id}">${escH(paceTitle(x,i))}${x.id===p.id?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>':""}</button>`).join("")}</div>`:`<button class="jpn jpn1" id="qpn1">${pnm}</button>`;
  if(!days.length){card.innerHTML=`<section class="jh">${HD(`<div class="jpw">${pcH}</div>`)}<p class="jnone">${tr("pv_none")}</p></section>`;return}
  const wk=WD,un=[],rd=[];days.forEach(d=>(isDone(p,d)?rd:un).push(d));
  const nx=un[0];
