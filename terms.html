@@ -34,7 +34,7 @@ footer{color:var(--sub);font-size:12px;text-align:center}
 <header><img src="icon-192.png" alt="">
 <div class="tabs" role="tablist" aria-label="Language"><button role="tab" id="t-ko" aria-controls="ko" data-l="ko">한국어</button><button role="tab" id="t-en" aria-controls="en" data-l="en">English</button></div></header>
 <h1 id="ttl">Chapter by Chapter 이용약관</h1>
-<p class="meta" id="meta">시행일: 2026.11.24  화</p>
+<p class="meta" id="meta">시행일: 2026.12.28  월</p>
 
 <section class="lang" id="ko" lang="ko">
 <h2>요약</h2>
@@ -59,14 +59,13 @@ footer{color:var(--sub);font-size:12px;text-align:center}
 <h3>5. 성경 본문과 저작권</h3>
 <ul>
 <li>앱에 나오는 성경 본문의 저작권은 각 역본의 저작권자에게 있습니다.</li>
-<li>ESV 본문은 사용자가 ESV 연결을 켠 경우에만 Crossway의 ESV API에서 불러오며, 그 이용은 Crossway의 조건을 따릅니다.</li>
 <li>앱의 화면, 디자인, 코드, 문구의 저작권은 운영자에게 있습니다. 운영자의 허락 없이 복제, 수정, 배포하거나 다른 서비스에 쓸 수 없습니다.</li>
 </ul>
 
 <h3>6. 하지 말아야 할 일</h3>
 <ul>
 <li>앱을 고치거나 뜯어서 다른 사람에게 배포하는 일</li>
-<li>앱이나 앱이 연결하는 서비스 (ESV API 등)에 지나친 요청을 보내거나 정상적인 운영을 방해하는 일</li>
+<li>앱이나 앱이 연결하는 서비스에 지나친 요청을 보내거나 정상적인 운영을 방해하는 일</li>
 <li>법령이나 다른 사람의 권리를 침해하는 일</li>
 </ul>
 
@@ -109,14 +108,13 @@ footer{color:var(--sub);font-size:12px;text-align:center}
 <h3>5. Bible text and copyright</h3>
 <ul>
 <li>Copyright in Bible text shown in the app belongs to the copyright holder of each translation.</li>
-<li>ESV text is loaded from Crossway’s ESV API only if you turn on the ESV connection, and its use follows Crossway’s terms.</li>
 <li>The operator owns the copyright in the app’s screens, design, code and text. You may not copy, modify, distribute or reuse them in another service without the operator’s permission.</li>
 </ul>
 
 <h3>6. What not to do</h3>
 <ul>
 <li>Modify or take apart the app and distribute it to others.</li>
-<li>Send excessive requests to the app or the services it connects to (such as the ESV API), or interfere with their normal operation.</li>
+<li>Send excessive requests to the app or the services it connects to, or interfere with their normal operation.</li>
 <li>Break the law or infringe on the rights of others.</li>
 </ul>
 
@@ -137,7 +135,7 @@ footer{color:var(--sub);font-size:12px;text-align:center}
 </section>
 
 <script>
-(function(){var T={ko:['Chapter by Chapter 이용약관','시행일: 2026.11.24  화'],en:['Chapter by Chapter Terms of Use','Effective date: 2026.11.24  Tue']};
+(function(){var T={ko:['Chapter by Chapter 이용약관','시행일: 2026.12.28  월'],en:['Chapter by Chapter Terms of Use','Effective date: 2026.12.28  Mon']};
 function show(l){['ko','en'].forEach(function(x){document.getElementById(x).hidden=x!==l;document.getElementById('t-'+x).setAttribute('aria-selected',x===l)});
 document.getElementById('ttl').textContent=T[l][0];document.getElementById('meta').textContent=T[l][1];document.documentElement.lang=l;document.title=T[l][0];}
 document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.l);try{history.replaceState(null,'','#'+b.dataset.l)}catch(e){}window.scrollTo(0,0)})});
