@@ -1030,7 +1030,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.118",CONTACT="euntaestudio@gmail.com";
+const APPV="0.119",CONTACT="euntaestudio@gmail.com";
 function applyBar(){}
 let vtn=0,vtt;const VF=document.getElementById("appv");VF.addEventListener("touchend",e=>{e.preventDefault();devTap()},{passive:false});VF.addEventListener("click",devTap);function devTap(){vtn++;clearTimeout(vtt);vtt=setTimeout(()=>{vtn=0},2000);if(vtn>=7){vtn=0;ST.dev=!ST.dev;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}applySt();showNote(tr(ST.dev?"dev_on":"dev_off"))}}
 document.getElementById("appv").textContent="ver "+APPV+(ST.dev?"  ·  "+tr("dev_lbl"):"");
@@ -1422,6 +1422,8 @@ function openRc(id){const p=PACES.find(x=>x.id===id);if(!p)return;RCID=id;RCX=re
  else{document.getElementById("rcd").textContent=tr("rc_d",RCX.R);
   o.innerHTML=`<button class="rco" data-o="a" aria-pressed="false"><b>${tr("rc_a",RCX.a.am)}</b><span>${tr("rc_as",dot(RCX.a.end))}</span></button>`+(RCX.b?`<button class="rco" data-o="b" aria-pressed="false"><b>${tr("rc_b",dot(p.target))}</b><span>${tr("rc_bs",Number.isInteger(RCX.b.x)||RCX.b.x<1?RCX.b.am:Math.floor(RCX.b.x)+"~"+Math.ceil(RCX.b.x))}</span></button>`:`<button class="rco" data-o="b" disabled><b>${tr("rc_b0")}</b><span>${tr(RCX.why)}</span></button>`)}
  u.hidden=!(p.re&&(!p.re.adj||p.re.base));u.textContent=tr("rc_undo");y.disabled=true;const n=document.getElementById("rcn");n.style.minWidth=y.style.minWidth="";rcp.classList.add("on");const w=Math.ceil(Math.max(n.offsetWidth,y.offsetWidth));n.style.minWidth=y.style.minWidth=w+"px"}
+/* 여정의 내 플랜 창에서 플랜을 바꾸면 여정 화면도 바로 새로 그림 */
+const refQ=()=>{QOPEN=null;QMORE.clear();if(!document.getElementById("vq").hidden){renderQ();window.scrollTo(0,0)}};
 const closeRc=()=>{rcp.classList.remove("on");RCID=RCX=RCO=null};
 const cvp=document.getElementById("cvp");let CVO=null;
 function cvUI(){const e=document.getElementById("scvv");if(e)e.textContent=tr(V?"cv_on":"cv_off")}
@@ -1437,8 +1439,8 @@ cvp.addEventListener("click",e=>{if(e.target===cvp)cvp.classList.remove("on")});
 document.getElementById("rco").addEventListener("click",e=>{const b=e.target.closest(".rco");if(!b||b.disabled)return;RCO=b.dataset.o;document.querySelectorAll("#rco .rco").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("rcy").disabled=false});
 document.getElementById("rcy").onclick=()=>{const p=PACES.find(x=>x.id===RCID);if(!p||!RCO)return;const c=RCO==="a"?RCX.a:RCX.b;if(!c)return;
  {const o=p.re&&p.re.adj?p.re.base:p.re;p.rePrev=o?JSON.parse(JSON.stringify(o)):null}p.hasPrev=true;p.re={from:RCX.from,am:c.am,keep:RCX.keep,rest:RCX.rest};if(RCO==="b")p.re.bal=p.target;
- savePaces();closeRc();renderPlan();showNote(tr("rc_done"))};
-document.getElementById("rcu").onclick=()=>{const p=PACES.find(x=>x.id===RCID);if(!p)return;if(p.rePrev)p.re=p.rePrev;else delete p.re;delete p.rePrev;if(!p.re)delete p.hasPrev;adapt(p);savePaces();closeRc();renderPlan();showNote(tr("rc_undone"))};
+ savePaces();closeRc();renderPlan();refQ();showNote(tr("rc_done"))};
+document.getElementById("rcu").onclick=()=>{const p=PACES.find(x=>x.id===RCID);if(!p)return;/* 다시 계산을 몇 번 했든 한 번에 처음 계획 (원래 날짜)으로 */delete p.re;delete p.rePrev;delete p.hasPrev;adapt(p);savePaces();closeRc();renderPlan();refQ();showNote(tr("rc_undone"))};
 document.getElementById("rcn").onclick=closeRc;
 /* 개발자 > 문구 체크 */
 function dchUI(){const n=lgNow(),t=tr("pdate",n.getMonth()+1,n.getDate(),n.getDay(),n.getFullYear()),b=document.getElementById("dbar");
@@ -1447,7 +1449,7 @@ document.querySelector(".dchb").addEventListener("click",e=>{const c=e.target.cl
 rcp.addEventListener("click",e=>{if(e.target===rcp)closeRc()});
 document.getElementById("cfn").onclick=closeCf;
 document.getElementById("cfy").onclick=()=>{const was=PACES.find(x=>x.id===DEL);PACES=PACES.filter(x=>x.id!==DEL);
- savePaces();renderPlan();closeCf()};
+ savePaces();renderPlan();refQ();closeCf()};
 cf.addEventListener("click",e=>{if(e.target===cf)closeCf()});
 document.getElementById("ps").onclick=()=>openDp("s");
 document.getElementById("pt").onclick=()=>openDp("t");
