@@ -1162,7 +1162,17 @@ const vlm=document.getElementById("vlm"),vf=document.getElementById("vf");
 let PD={};try{PD=JSON.parse(localStorage.getItem("bible-plan-done-v1")||"{}")||{}}catch(e){}
 const savePD=()=>{try{localStorage.setItem("bible-plan-done-v1",JSON.stringify(PD))}catch(e){}};
 /* 다시 계산하기: p.re = {from, am, keep:[[k,ranges]], rest:ranges} — 이미 읽은 날은 그대로 두고, 남은 장을 from부터 am장씩 다시 나눔 */
-const seqOf=p=>{const q=[];bkOf(p).forEach(b=>{for(let i=0;i<D[b][2].length;i++)q.push([b,i])});return q};
+/* 연대순 (2026.12.28, 시트 "Chapter by Chapter — 연대순" 장별 순서). 나뉜 장은 처음 나오는 곳에 한 번만 */
+const DAB_KO=["창", "출", "레", "민", "신", "수", "삿", "룻", "삼상", "삼하", "왕상", "왕하", "대상", "대하", "스", "느", "에", "욥", "시", "잠", "전", "아", "사", "렘", "애", "겔", "단", "호", "욜", "암", "옵", "욘", "미", "나", "합", "습", "학", "슥", "말", "마", "막", "눅", "요", "행", "롬", "고전", "고후", "갈", "엡", "빌", "골", "살전", "살후", "딤전", "딤후", "딛", "몬", "히", "약", "벧전", "벧후", "요일", "요이", "요삼", "유", "계"],DAB_EN=["Gen", "Exod", "Lev", "Num", "Deut", "Josh", "Judg", "Ruth", "1 Sam", "2 Sam", "1 Kgs", "2 Kgs", "1 Chr", "2 Chr", "Ezra", "Neh", "Esth", "Job", "Ps", "Prov", "Eccl", "Song", "Isa", "Jer", "Lam", "Ezek", "Dan", "Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal", "Matt", "Mark", "Luke", "John", "Acts", "Rom", "1 Cor", "2 Cor", "Gal", "Eph", "Phil", "Col", "1 Thess", "2 Thess", "1 Tim", "2 Tim", "Titus", "Phlm", "Heb", "Jas", "1 Pet", "2 Pet", "1 John", "2 John", "3 John", "Jude", "Rev"];
+const CHR="창1-11 욥1-42 창12-50 출1-40 레1-27 민1-15 시90 민16-36 신1-34 시91 수1-24 삿1-21 룻1-4 삼상1-20 시11 시59 삼상21-24 시7 시27 시31 시34 시52 시56 시120 시140-142 삼상25-27 시17 시35 시54 시63 삼상28-31 시18 시121 시123-125 시128-130 삼하1-4 시6 시8-10 시14 시16 시19 시21 대상1-2 시43-45 시49 시84-85 시87 대상3-5 시73 시77-78 대상6 시81 시88 시92-93 대상7-10 시102-104 삼하5 대상11-12 시133 시106-107 삼하6 대상13-16 시1-2 시15 시22-24 시47 시68 시89 시96 시100-101 시105 시132 삼하7 대상17 시25 시29 시33 시36 시39 삼하8-9 대상18 시50 시53 시60 시75 삼하10 대상19 시20 시65-67 시69-70 삼하11-12 대상20 시32 시51 시86 시122 삼하13-15 시3-4 시12-13 시28 시55 삼하16-18 시26 시40 시58 시61-62 시64 삼하19-21 시5 시38 시41-42 삼하22-23 시57 시95 시97-99 삼하24 대상21-22 시30 시108-110 대상23-25 시131 시138-139 시143-145 대상26-29 시127 시111-118 왕상1-2 시37 시71 시94 시119 왕상3-4 대하1 시72 아1-8 잠1-24 왕상5-6 대하2-3 왕상7 대하4 왕상8 대하5-7 시136 시134 시146-150 왕상9 대하8 잠25-29 전1-12 왕상10-11 대하9 잠30-31 왕상12-14 대하10-12 왕상15 대하13-16 왕상16 대하17 왕상17-22 대하18-23 옵1 시82-83 왕하1-13 대하24 왕하14 대하25 욘1-4 왕하15 대하26 사1-8 암1-9 대하27 사9-12 미1-7 대하28 왕하16-17 사13-27 왕하18 대하29-31 시48 호1-14 사28-39 시76 사40-48 왕하19 시46 시80 시135 사49-66 왕하20-21 대하32-33 나1-3 왕하22-23 대하34-35 습1-3 렘1-40 시74 시79 왕하24-25 대하36 합1-3 렘41-52 애1-5 겔1-48 욜1-3 단1-12 스1-6 시137 학1-2 슥1-14 에1-10 스7-10 느1-13 시126 말1-4 눅1 요1 마1 눅2 마2-3 막1 눅3 마4 눅4-5 요2-4 막2 요5 마12 막3 눅6 마5-8 눅7 마11 눅11 마13 눅8 막4-5 마9-10 마14 막6 눅9 요6 마15 막7 마16 막8 마17 막9 마18 요7-10 눅10 눅12-17 요11 눅18 마19 막10 마20-21 눅19 막11 요12 마22 막12 마23 눅20-21 막13 마24-26 막14 눅22 요13-17 마27 막15 눅23 요18-19 마28 막16 눅24 요20-21 행1-14 약1-5 행15-16 갈1-6 행17-18 살전1-5 살후1-3 행19 고전1-16 고후1-13 행20 롬1-16 행21-28 골1-4 몬1 엡1-6 빌1-4 딤전1-6 딛1-3 벧전1-5 히1-13 딤후1-4 벧후1-3 유1 요일1-5 요이1 요삼1 계1-22";
+let CRK=null;
+function chrRank(){if(!CRK){CRK=new Map();let n=0;CHR.split(" ").forEach(t=>{const m=t.match(/^(\D+)(\d+)(?:-(\d+))?$/),b=DAB_KO.indexOf(m[1]);for(let c=+m[2];c<=+(m[3]||m[2]);c++)CRK.set(b*200+c-1,n++)})}return CRK}
+const seqOf=p=>{const q=[];bkOf(p).forEach(b=>{for(let i=0;i<D[b][2].length;i++)q.push([b,i])});if(p.order==="c"&&!p.old){const r=chrRank();q.sort((x,y)=>r.get(x[0]*200+x[1])-r.get(y[0]*200+y[1]))}return q};
+/* 예전에는 연대순이 성경순과 똑같이 짜였음: 그때 저장한 다시 계산·체크 기록을 한 번만 새 순서로 옮김 */
+function migChr(){let c=false;PACES.forEach(p=>{if(p.cm)return;if(p.order==="c"){p.old=true;const oq=seqOf(p),od=planDays(p);delete p.old;
+  if(p.re){const ix=new Map(seqOf(p).map(([b,i],j)=>[b+":"+i,j])),mv=r=>rgOpen(r).map(j=>ix.get(oq[j][0]+":"+oq[j][1])),fix=re=>{if(!re)return;re.keep=re.keep.map(([k,r])=>[k,rgPack(mv(r))]);re.rest=rgPack(mv(re.rest).sort((a,b)=>a-b));fix(re.base)};fix(p.re)}
+  if(!linked(p)&&PD[p.id])remapPD(p,od.filter(d=>PD[p.id][d.k]))}
+ p.cm=1;c=true});if(c)savePaces()}
 const patOf=f=>f>=7?[0,1,2,3,4,5,6]:f===5?[1,2,3,4,5]:f===3?[1,3,5]:Array.from({length:f},(_,i)=>(1+Math.floor(i*7/f))%7);
 /* 연동 안 한 플랜은 체크를 날짜로 기억하므로, 날짜별 분량이 바뀌면 읽은 장을 기준으로 체크를 옮김 */
 function remapPD(p,done){const rd=new Set();done.forEach(d=>d.ch.forEach(([b,i])=>rd.add(b+":"+i)));const o={};planDays(p).forEach(d=>{if(d.ch.every(([b,i])=>rd.has(b+":"+i)))o[d.k]=1});PD[p.id]=o;savePD()}
@@ -1260,7 +1270,7 @@ function renderQ(){
  if(!days.length){card.innerHTML=`<section class="jh">${HD(`<div class="jpw">${pcH}</div>`)}<p class="jnone">${tr("pv_none")}</p></section>`;return}
  const wk=WD,un=[],rd=[];days.forEach(d=>(isDone(p,d)?rd:un).push(d));
  const nx=un[0];
- const row=d=>{const dn=isDone(p,d),dt=pdt(d.k),ln=passLines(d.ch),isN=nx&&d.k===nx.k,isT=d.k===todayK;
+ const row=d=>{const dn=isDone(p,d),dt=pdt(d.k),ln=passLinesL(d.ch,ST.lang),isN=nx&&d.k===nx.k,isT=d.k===todayK;
   const tag=isT?`<span class="jtg"> · ${tr("q_today")}</span>`:"";
   return `<div class="jr${isN?" nx":""}${dn?" done":""}" data-k="${d.k}"><span class="jdt"><b class="lt">${d.k.slice(8)}</b><span class="lt${dt.getDay()===0?" sun":""}">${wk[dt.getDay()]}</span></span><span class="jps"><span class="jdy lt">Day ${String(d.n).padStart(2,"0")}${tag}</span><span class="jpl">${ln.join(", ")}</span></span><button class="dc jc" data-dk="${d.k}" aria-pressed="${dn}" aria-label="${tr("pv_chk")}"><svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="12.5" cy="12.5" r="11.75"/><path d="M8 12.8l3.2 3.2L17 10"/></svg></button></div>`};
  const jmp=(to,up)=>`<button class="jump jjp" data-qto="${to}" aria-label="${tr("jump",to==="R"?tr("q_rd"):tr("q_un"))}">${up?CHU(18):CHV(18)}</button>`;
@@ -1289,13 +1299,16 @@ function passLinesL(ch,lg){const g=[];ch.forEach(([b,i])=>{const l=g[g.length-1]
  return bk.map(x=>lg==="en"?`${D[x.b][1]} ${x.r.join(", ")}`:`${D[x.b][0]} ${x.r.join(", ")}장`)}
 
 /* 여정 큰 제목 한 줄 (2026.12.25): 두 권 이상이면 "첫 장 – 끝 장", 25에 안 들어가면 성경 약칭 */
-const DAB_KO=["창", "출", "레", "민", "신", "수", "삿", "룻", "삼상", "삼하", "왕상", "왕하", "대상", "대하", "스", "느", "에", "욥", "시", "잠", "전", "아", "사", "렘", "애", "겔", "단", "호", "욜", "암", "옵", "욘", "미", "나", "합", "습", "학", "슥", "말", "마", "막", "눅", "요", "행", "롬", "고전", "고후", "갈", "엡", "빌", "골", "살전", "살후", "딤전", "딤후", "딛", "몬", "히", "약", "벧전", "벧후", "요일", "요이", "요삼", "유", "계"],DAB_EN=["Gen", "Exod", "Lev", "Num", "Deut", "Josh", "Judg", "Ruth", "1 Sam", "2 Sam", "1 Kgs", "2 Kgs", "1 Chr", "2 Chr", "Ezra", "Neh", "Esth", "Job", "Ps", "Prov", "Eccl", "Song", "Isa", "Jer", "Lam", "Ezek", "Dan", "Hos", "Joel", "Amos", "Obad", "Jonah", "Mic", "Nah", "Hab", "Zeph", "Hag", "Zech", "Mal", "Matt", "Mark", "Luke", "John", "Acts", "Rom", "1 Cor", "2 Cor", "Gal", "Eph", "Phil", "Col", "1 Thess", "2 Thess", "1 Tim", "2 Tim", "Titus", "Phlm", "Heb", "Jas", "1 Pet", "2 Pet", "1 John", "2 John", "3 John", "Jude", "Rev"];
 function passSegs(ch){const sg=[];ch.forEach(([b,c])=>{const L=sg[sg.length-1];if(L){const[pb,pc]=L[L.length-1];if((b===pb&&c===pc+1)||(b===pb+1&&c===0&&pc===D[pb][2].length-1)){L.push([b,c]);return}}sg.push([[b,c]])});return sg}
 function passOne(ch,lg,ab,more){const en=lg==="en",nm=b=>ab?(en?DAB_EN[b]:DAB_KO[b]):(en?D[b][1]:D[b][0]),u=en?"":"장";
- const one=g=>{const a=g[0],z=g[g.length-1];if(a[0]===z[0])return `${nm(a[0])} ${a[1]+1}${z[1]>a[1]?"–"+(z[1]+1):""}${u}`;return `${nm(a[0])} ${a[1]+1}${u} – ${nm(z[0])} ${z[1]+1}${u}`};
- const sg=passSegs(ch);if(more&&sg.length>1)return one(sg[0])+(en?` +${sg.length-1} more`:` 외 ${sg.length-1}곳`);return sg.map(one).join(", ")}
+ const out=[];passSegs(ch).forEach(g=>{const a=g[0],z=g[g.length-1];if(a[0]!==z[0]){out.push({t:`${nm(a[0])} ${a[1]+1}${u} – ${nm(z[0])} ${z[1]+1}${u}`});return}
+  const r=`${a[1]+1}${z[1]>a[1]?"–"+(z[1]+1):""}`,l=out[out.length-1];if(l&&l.b===a[0])l.r.push(r);else out.push({b:a[0],r:[r]})});
+ const tx=x=>x.t||`${nm(x.b)} ${x.r.join(", ")}${u}`;
+ if(more){const sg=passSegs(ch);if(sg.length>1){const a=sg[0][0],z=sg[0][sg[0].length-1],h=a[0]===z[0]?`${nm(a[0])} ${a[1]+1}${z[1]>a[1]?"–"+(z[1]+1):""}${u}`:`${nm(a[0])} ${a[1]+1}${u} – ${nm(z[0])} ${z[1]+1}${u}`;return h+(en?` +${sg.length-1} more`:` 외 ${sg.length-1}곳`)}}return out.map(tx).join(", ")}
 /* 여정 큰 제목: 한 줄에 안 들어가면 25 → 20 → 18 */
-function fitQ(){document.querySelectorAll("#qcard [data-ch]").forEach(h=>{const ch=JSON.parse(h.dataset.ch),lg=h.dataset.lg,base=h.classList.contains("j4")?20:15;const tries=[[0,base],[1,base]].concat([18,15,12].filter(f=>f<base).map(f=>[1,f]));for(const[ab,f]of tries){h.style.fontSize=f+"px";h.textContent=passOne(ch,lg,ab);if(h.scrollWidth<=h.clientWidth+0.5)break}})}
+function fitQ(){document.querySelectorAll("#qcard [data-ch]").forEach(h=>{const ch=JSON.parse(h.dataset.ch),lg=h.dataset.lg,base=h.classList.contains("j4")?20:15;const tries=[[0,base],[1,base]].concat([18,15,12].filter(f=>f<base).map(f=>[1,f]));for(const[ab,f]of tries){h.style.fontSize=f+"px";h.textContent=passOne(ch,lg,ab);if(h.scrollWidth<=h.clientWidth+0.5)break}
+ /* 연대순처럼 여러 곳이라 다 안 들어가면 "첫 곳 외 n곳" (아래 목록에는 전부 나옴) */
+ if(h.scrollWidth>h.clientWidth+0.5){h.style.fontSize=base+"px";h.textContent=passOne(ch,lg,1,1)}})}
 function fitOver(h){const r=document.createRange();let o=false;[...h.childNodes].forEach(n=>{r.selectNodeContents(n);const c=r.getClientRects();const lines=new Set([...c].map(x=>Math.round(x.top)));if(lines.size>1)o=true});return o}
 addEventListener("resize",()=>fitQ());if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitQ());
 const CHV=()=>'<svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>',CHU=()=>'<svg class="cv" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10 8 6l4 4"/></svg>';
@@ -1584,7 +1597,7 @@ function dayTick(){const n=lgNow(),k=key(n.getFullYear(),n.getMonth(),n.getDate(
  [renderQ,renderCal,update,renderPlan].forEach(f=>{try{f()}catch(e){}});return true}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)dayTick()});
 window.addEventListener("pageshow",dayTick);setInterval(dayTick,60000);
-try{migAuto();adaptAll()}catch(e){}applyLang();view();document.getElementById("tq").click();setTimeout(bkCheck,600);
+try{migAuto();migChr();adaptAll()}catch(e){}applyLang();view();document.getElementById("tq").click();setTimeout(bkCheck,600);
 </script>
 <script>(function(){var t=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-t<350&&!e.target.closest("input,textarea,select"))e.preventDefault();t=n},{passive:false})})();</script><script>if("serviceWorker" in navigator&&isSecureContext){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
 </body>
