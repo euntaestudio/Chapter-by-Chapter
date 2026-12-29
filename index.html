@@ -1123,8 +1123,8 @@ html[data-theme=light] .pop .card{background:var(--bg)!important}@media(prefers-
 body:has(#jpick):has(#vq:not([hidden])) #top{display:none!important}
 </style>
 <style>/* 창 양식 하나로 (플랜 창 기준) */
-#pop .card .vt#vt,#pop .card .ve#ve{color:var(--vink)!important}:root{--vink:#55545A}
-html[data-theme=dark]{--vink:#C4C5C9}@media(prefers-color-scheme:dark){html:not([data-theme=light]){--vink:#C4C5C9}}
+#pop .card .vt#vt,#pop .card .ve#ve{color:var(--vink)!important}:root{--vink:#47464B}
+html[data-theme=dark]{--vink:#D5D6D9}@media(prefers-color-scheme:dark){html:not([data-theme=light]){--vink:#D5D6D9}}
 .jpick{width:100%;margin-top:25px}
 .pop.sx .card:is(*,#z#z){min-height:0!important;padding:10px 25px 30px!important;background:var(--bg)!important;border:0!important;text-align:left!important}
 html .pop.sx .card>#ctt#ctt{margin:27px 0 0!important}html #cvp .cvf#z,html .pop.sx#cvp .card>.cvf{margin-top:30px!important}
@@ -1151,6 +1151,14 @@ html[lang=en] #ct .ctto small,html[lang=en] #ct .ctl span:first-child{width:110p
 #ct .cfb{margin-top:21px!important}
 #vf .fnote+.ft,html[lang=en] #vf .fnote+.ft{margin-top:25px!important}#vf #hsrc,html[lang=en] #vf #hsrc{margin-top:25px!important}
 main:has(#vf:not([hidden]) #hsrc[hidden]){padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}
+/* 같은 종류 같은 값 */
+.pop.sx .cfb>:is(*,#z#z),.pop.sx .blf>:is(*,#z#z),.pop.sx .cvf>:is(*,#z#z),#pub#pub,#pok#pok,#jpick#jpick{letter-spacing:0!important}
+.pop.sx .cfb>.dng:is(*,#z#z#z){border:1px solid var(--bur)!important}
+.pop.sx .rcd:is(*,#z#z#z),.pop.sx .rsb:is(*,#z#z#z),.pop.sx .bld:is(*,#z#z#z),.pop.sx .ctd:is(*,#z#z#z){margin:6px 0 0!important}
+#bl #blb#blb{margin-top:5px!important}
+#ct .ctto#z,#ct .card>.ctto{margin-top:17px!important}#ct .ctto small,#ct .ctl span:first-child{font-weight:400!important}
+#ct .card>.cth{margin-top:16px!important;padding-top:17px!important}#ct .card>.ctl{margin-top:2px!important}
+#vq .jnone:has(+.jpick){margin-top:27px!important}#dp #dq{padding-top:2px}
 </style>
 </head>
 <body><div id="spl" aria-hidden="true"><div class="sl1">Chapter<svg viewBox="0 0 20 30"><rect x="7.8" y="0" width="4.4" height="30" fill="#8C2333"/><rect x="0" y="8" width="20" height="4.4" fill="#8C2333"/></svg>Chapter</div><div class="sl2">1189</div><div class="slc">© 2026 euntae studio</div></div><script>/* 시작 화면: 아이폰 홈 화면 앱은 켜질 때 화면 높이 (innerHeight)가 늦게 정해져서, 그 값으로 자리를 잡으면 로고가 아래에 있다가 올라옴.
@@ -1901,7 +1909,7 @@ function openRc(id){const p=PACES.find(x=>x.id===id);if(!p)return;RCID=id;RCX=re
  if(!RCX.R){document.getElementById("rcd").textContent=tr("rc_none");o.innerHTML=""}
  else{document.getElementById("rcd").textContent=tr("rc_d",RCX.R);
   o.innerHTML=`<button class="rco" data-o="a" aria-pressed="false"><b>${tr("rc_a",RCX.a.am)}</b><span>${tr("rc_as",dot(RCX.a.end))}</span></button>`+(RCX.b?`<button class="rco" data-o="b" aria-pressed="false"><b>${tr("rc_b",dot(p.target))}</b><span>${tr("rc_bs",Number.isInteger(RCX.b.x)||RCX.b.x<1?RCX.b.am:Math.floor(RCX.b.x)+"~"+Math.ceil(RCX.b.x))}</span></button>`:`<button class="rco" data-o="b" disabled><b>${tr("rc_b0")}</b><span>${tr(RCX.why)}</span></button>`)}
- u.hidden=!(p.re&&(!p.re.adj||p.re.base));u.textContent=tr("rc_undo");y.disabled=true;const n=document.getElementById("rcn");n.style.minWidth=y.style.minWidth="";rcp.classList.add("on");const w=Math.ceil(Math.max(n.offsetWidth,y.offsetWidth));n.style.minWidth=y.style.minWidth=w+"px"}
+ if(RCX.R){RCO="a";o.querySelector("[data-o=a]").setAttribute("aria-pressed","true")}u.hidden=!(p.re&&(!p.re.adj||p.re.base));u.textContent=tr("rc_undo");y.disabled=!RCX.R;const n=document.getElementById("rcn");n.style.minWidth=y.style.minWidth="";rcp.classList.add("on");const w=Math.ceil(Math.max(n.offsetWidth,y.offsetWidth));n.style.minWidth=y.style.minWidth=w+"px"}
 /* 여정의 내 플랜 창에서 플랜을 바꾸면 여정 화면도 바로 새로 그림 */
 const refQ=()=>{QOPEN=null;QMORE.clear();if(!document.getElementById("vq").hidden){renderQ();window.scrollTo(0,0)}};
 const closeRc=()=>{rcp.classList.remove("on");RCID=RCX=RCO=null};
