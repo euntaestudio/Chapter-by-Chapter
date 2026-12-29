@@ -1,5 +1,5 @@
 // 앱을 수정해서 다시 올릴 때 아래 버전 숫자를 1씩 올려주세요.
-const CACHE="chapter-by-chapter-v134";
+const CACHE="chapter-by-chapter-v135";
 // 글꼴 파일은 버전이 바뀌어도 그대로라 따로 보관 (업데이트할 때마다 다시 받지 않음)
 const FONTS="chapter-by-chapter-fonts";
 const SHELL=["./","index.html","manifest.webmanifest","apple-touch-icon.png","icon-192.png","icon-512.png","fonts/lora/lora.css","fonts/gowun-dodum/gowun-dodum.css","fonts/gowun-batang/gowun-batang.css"];
@@ -13,8 +13,6 @@ const put=(n,k,res)=>{if(res&&res.ok){const c=res.clone();return caches.open(n).
 self.addEventListener("fetch",e=>{
   const r=e.request;if(r.method!=="GET")return;
   const u=new URL(r.url);if(u.origin!==location.origin)return;
-  // 최신 버전 확인 (?t=): 늘 새로 받고, 받은 것을 저장본으로도 씀
-  if(u.searchParams.has("t")){e.respondWith(fetch(r).then(res=>{e.waitUntil(Promise.all([put(CACHE,"./",res),put(CACHE,"index.html",res)]));return res}));return}
   // 글꼴·아이콘: 저장본 먼저
   if(/\.woff2$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{e.waitUntil(put(FONTS,r,res));return res})));return}
   if(/\/fonts\/|\.png$/.test(u.pathname)){e.respondWith(caches.match(r).then(m=>m||fetch(r).then(res=>{e.waitUntil(put(CACHE,r,res));return res})));return}
