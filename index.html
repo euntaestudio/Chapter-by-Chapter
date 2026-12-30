@@ -1811,8 +1811,7 @@ function renderQ(){
   if(mon.length>2)h+=`<button class="qmore jmo" data-more="${key}"><span>${more?tr("q_less"):tr("q_more")}</span>${more?CHU(12):CHV(12)}</button>`;
   return h};
  /* 분량·빈도가 목표일과 안 맞는 플랜은 읽기 계획 카드처럼 여정에서도 목표일보다 며칠 늦는지 말함 */
- const ov=nx&&p.target&&p.target!=="tbd"?dayDiff(p.target,days[days.length-1].k):0;
- const lt=days.some(d=>d.k<todayK&&!isDone(p,d)),msg=ov>0&&!lt?tr("q_tgt",ov):statMsg(p,days,"q_behind"),lkd=linked(p),sq=lkd?seqOf(p):null;
+ const msg=planMsg(p),lkd=linked(p),sq=lkd?seqOf(p):null;
  const tc=lkd?sq.length:days.reduce((n,d)=>n+d.ch.length,0),rc=lkd?sq.filter(([b,i])=>isOn(b,i)).length:rd.reduce((n,d)=>n+d.ch.length,0),pc=pctOf(p);
  let top;
  if(nx){const dt=pdt(nx.k),ko=passLinesL(nx.ch,"ko"),en=passLinesL(nx.ch,"en"),ttl=ST.lang==="en"?en:ko;
@@ -1906,7 +1905,7 @@ function statMsg(p,days,bk){const un=days.filter(d=>!isDone(p,d));if(!un.length)
  if(p.start>todayK&&un.length===days.length)return tr("pl_start",dot(p.start));
  const late=un.filter(d=>d.k<todayK).length;if(late)return tr(bk,late);
  const a=days.filter(d=>d.k>todayK&&d.k<un[0].k).length;return a?tr("q_ahead",a):tr("q_onp")}
-function planMsg(p){const days=planDays(p);return days.length?statMsg(p,days,"pl_behind"):""}
+function planMsg(p){const days=planDays(p);if(!days.length)return"";/* 여정 카드와 읽기 계획 카드가 같은 문구를 씀 (2026.12.30 Tae) */const ov=days.some(d=>!isDone(p,d))&&p.target&&p.target!=="tbd"?dayDiff(p.target,days[days.length-1].k):0;return ov>0&&!days.some(d=>d.k<todayK&&!isDone(p,d))?tr("q_tgt",ov):statMsg(p,days,"q_behind")}
 function renderPlan(){
  const has=PACES.length>0,multi=PACES.length>1;
  document.getElementById("go").hidden=has;document.getElementById("pcs").hidden=!has;document.getElementById("padd").hidden=!has;vlm.classList.toggle("has",has);
