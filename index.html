@@ -1118,7 +1118,7 @@ html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #
 html{overflow:hidden!important;height:100%;scroll-padding-top:0}body{overflow:hidden;height:100%;padding:0!important}
 #scr{padding-top:0!important}#scr::before,#scr::after{content:"";display:block;height:calc(15px + env(safe-area-inset-top,0px))}#scr::after{height:env(safe-area-inset-bottom,0px)}
 #scr{position:fixed;inset:0;box-sizing:border-box;width:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:none;-webkit-overflow-scrolling:touch;scroll-padding-top:env(safe-area-inset-top,0px);scrollbar-width:none}#scr::-webkit-scrollbar{display:none}
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11;pointer-events:none}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));background:var(--bg);z-index:11;pointer-events:none}
 #vc,#dp .card{touch-action:pan-y}#vc *,#dp .card *{touch-action:pan-y}
 </style>
 <style>/* ver 0.138 연동 고리 12 → 15, 여정 플랜 고르기 창 글씨 15·체크 없음·바탕색, 굵기 (Tae 2026.12.30) */
@@ -1547,7 +1547,7 @@ ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진�
  t_eq:d=>`현재 페이스대로라면 ${d}에 완독해요. 목표일과 딱 맞아요.`,t_ea:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 일찍 끝나요.`,
  t_la:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 늦지만, 빈도와 분량을 우선해 계산했어요.`,
  L_range:(a,b,days)=>`${a} ~ ${b}${days?` (${days}일)`:""}`,L_am:n=>`하루 ${n}장`,L_ab:x=>`하루 약 ${x}장`,
- L_diff:(d,n,early)=>`${d} (${n}일 ${early?"빠름":"늦음"})`,
+ L_diff:d=>d,
  th_l:"라이트",th_d:"다크",q_view:"플랜 보기",o_b:"성경순",o_c:"연대순",o_r:"목록 보기",r_all:"성경 전체",r_ot:"구약",r_nt:"신약",f_d:"매일",f_n:n=>`주${n}일`,
  ot2:"구 약",nt2:"신 약",otf:"구약성경",ntf:"신약성경",otfe:"Old Testament",ntfe:"New Testament",jump:n=>`${n}으로 이동`,
  markall:"전체 읽음",clearall:"전체 해제",close:"닫기",
@@ -1573,7 +1573,7 @@ en:{tab_p:"Bookshelf",tab_c:"Calendar",tab_l:"Reading Plan",tab_s:"Settings",ttl
  needk:(daily,x)=>`About ${x} chapters each ${daily?"day":"reading day"} in schedule order to finish on your Target Date.`,need:(daily,f,x)=>`About ${x} chapters each ${daily?"day":"reading day"} to finish on your Target Date. Each day has a similar number of verses and stays within one book when possible.`,t_eq:d=>`At this pace you'll finish on ${d}, right on your Target Date.`,t_ea:(d,n)=>`At this pace you'll finish on ${d}, ${n} day${n>1?"s":""} before your Target Date.`,
  t_la:(d,n)=>`At this pace you'll finish on ${d}, ${n} day${n>1?"s":""} after your Target Date. Your pace comes first.`,
  L_range:(a,b,days)=>`${a} ~ ${b}${days?` (${days} day${days>1?"s":""})`:""}`,L_am:n=>`${n} chapter${n>1?"s":""} a day`,L_ab:x=>`About ${x} chapters a day`,
- L_diff:(d,n,early)=>`${d} (${n} day${n>1?"s":""} ${early?"early":"late"})`,
+ L_diff:d=>d,
  th_l:"Light",th_d:"Dark",q_view:"View Plan",o_b:"Book",o_c:"Chrono",o_r:"From List",r_all:"Whole Bible",r_ot:"Old Testament",r_nt:"New Testament",f_d:"Daily",f_n:n=>`${n} days a week`,
  ot2:"OT",nt2:"NT",otf:"Old Testament",ntf:"New Testament",otfe:"",ntfe:"",jump:n=>`Go to ${n}`,
  markall:"Mark All",clearall:"Clear All",close:"Close",
@@ -1594,7 +1594,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.141",CONTACT="euntaestudio@gmail.com";
+const APPV="0.142",CONTACT="euntaestudio@gmail.com";
 function applyBar(){}
 let vtn=0,vtt;const VF=document.getElementById("appv");VF.addEventListener("touchend",e=>{e.preventDefault();devTap()},{passive:false});VF.addEventListener("click",devTap);function devTap(){vtn++;clearTimeout(vtt);vtt=setTimeout(()=>{vtn=0},2000);if(vtn>=7){vtn=0;ST.dev=!ST.dev;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}applySt();showNote(tr(ST.dev?"dev_on":"dev_off"))}}
 document.getElementById("appv").textContent="ver "+APPV+(ST.dev?"  ·  "+tr("dev_lbl"):"");
@@ -1934,7 +1934,7 @@ function renderPlan(){
  document.getElementById("pnew").hidden=!has;
  const DT=[tr("pd_per"),tr("pd_rng"),tr("pd_ord"),tr("pd_frq"),tr("pd_amt")];
  document.getElementById("pcs").innerHTML=PACES.map((p,i)=>{const L=paceLines(p),lk=linked(p),v=pctOf(p),st=planMsg(p);
-  const rows=L.map((t,j)=>j===L.wide?`<dt class="d3">${tr("pd_fin")}</dt><dd>${t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>')}</dd>`:`<dt>${jl(DT[j]||"")}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
+  const rows=L.map((t,j)=>j===L.wide?`<dt class="d3">${tr("pd_fin")}</dt><dd>${t}</dd>`:`<dt>${jl(DT[j]||"")}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
   return `<section class="psc pl2" data-id="${p.id}"><div class="pth2"><span class="pno">${jl(tr("nm_l"))}</span><h2>${escH(paceTitle(p,i))}</h2><button class="pchip${p.main?" on":""}" data-set="${p.id}" aria-pressed="${!!p.main}" aria-label="${p.main?tr("main_off"):tr("main_on")}">${p.main?ICL:ICU}</button>${multi?`<button class="ib grip" data-drag="${p.id}" aria-label="${tr("drag")}">${ICG}</button>`:""}</div><dl class="pdl">${rows}</dl><div class="pbar${lk?"":" off"}"><i style="width:${v}%"></i></div><div class="pst"><span>${st}</span><span class="lt${lk?" on":""}">${v.toFixed(1)}\u00a0%</span></div><div class="pft"><div><button class="plk" data-rc="${p.id}">${tr("rc_s")}</button><i></i><button class="plk" data-edit="${p.id}">${tr("edit")}</button><i></i><button class="plk del" data-del="${p.id}">${tr("del")}</button></div></div></section>`}).join("");
 }
 let HIST=[],LASTP=null,HT=0,UNDOING=false;
