@@ -1107,9 +1107,11 @@ main:has(#vf:not([hidden]) #hsrc[hidden]){padding-bottom:calc(58px + env(safe-ar
 main#scr:has(#vs:not([hidden])){padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
 html[lang=ko] #vp .bsec .jl h2,html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{font-size:18px!important;margin-block:-2.25px!important;position:relative}
 html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{top:3.25px}
-/* 여정 화살표는 영어 글씨 바로 옆, 영어 글씨 높이의 가운데 (2026.12.30 Tae) */
-#vq#vq #qsU .jl .jump .cv{top:-1.4px!important}#vq#vq #qsR .jl .jump .cv{top:-1.1px!important}
-html[lang=en] #vq#vq #qsU .jl .jump .cv{top:-.9px!important}html[lang=en] #vq#vq #qsR .jl .jump .cv{top:-.6px!important}
+/* 화살표는 영어 글씨에 직접 붙여 그 글씨 높이의 가운데에 둠. 빈 버튼의 기준선은 브라우저마다 달라서 쓰지 않음 (2026.12.30 Tae) */
+#vp#vp .jl .je,#vq#vq .jl .je,html[lang=en] #vp#vp .jl h2,html[lang=en] #vq#vq .jl h2{position:relative!important;overflow:visible}
+#vp#vp .jl .jjp,#vq#vq .jl .jjp{position:absolute!important;left:100%;top:50%;width:44px;height:32px;margin:-16px 0 0!important;padding:0 0 0 4px;display:flex;align-items:center;justify-content:flex-start;transform:none}
+#vp#vp .jl .jjp .cv,#vq#vq .jl .jjp .cv{transform:none!important;position:relative!important;top:0!important;margin:0!important}
+#vq#vq #qsU .jl .jjp .cv,#vq#vq #qsR .jl .jjp .cv{top:-.7px!important}html[lang=en] #vp#vp #sec0 .jl .jjp .cv{top:-1.5px!important}
 </style>
 <style>/* ver 0.137 하단 바 고정: 문서는 고정, main만 스크롤 */
 html{overflow:hidden!important;height:100%;scroll-padding-top:0}body{overflow:hidden;height:100%;padding:0!important}
@@ -1359,7 +1361,8 @@ function range(a,z){let r={ch:0,vs:0,tc:0,tv:0};for(let b=a;b<z;b++){const s=boo
 function render(){
  const L=document.getElementById("list");let h="";
  [[tr("otf"),0,OT],[tr("ntf"),OT,66]].forEach(([name,a,z],t)=>{
-  h+=`<section id="sec${t}" class="bsec"><div class="lv1 jl" data-jt="${1-t}"><h2>${name}</h2>${(t?tr("ntfe"):tr("otfe"))?`<i class="je lt">${t?tr("ntfe"):tr("otfe")}</i>`:""}<button class="jump jjp" data-to="${1-t}" aria-label="${tr("jump",t?tr("otf"):tr("ntf"))}"><svg class="cv" viewBox="0 0 16 16" aria-hidden="true">${t?'<path d="M4 10 8 6l4 4"/>':'<path d="m4 6 4 4 4-4"/>'}</svg></button><span class="bcn lt" id="t${t}"></span></div>`;
+  const fe=t?tr("ntfe"):tr("otfe"),jb=`<button class="jump jjp" data-to="${1-t}" aria-label="${tr("jump",t?tr("otf"):tr("ntf"))}"><svg class="cv" viewBox="0 0 16 16" aria-hidden="true">${t?'<path d="M4 10 8 6l4 4"/>':'<path d="m4 6 4 4 4-4"/>'}</svg></button>`;
+  h+=`<section id="sec${t}" class="bsec"><div class="lv1 jl" data-jt="${1-t}"><h2>${name}${fe?"":jb}</h2>${fe?`<i class="je lt">${fe}${jb}</i>`:""}<span class="bcn lt" id="t${t}"></span></div>`;
   for(let b=a;b<z;b++){
    const [k,e,v]=D[b];
    h+=`<details id="d${b}" class="bk"><summary><span class="k lt">${String(b-a+1).padStart(2,"0")}</span><span class="bn">${ST.lang==="en"?`<b>${e}</b>`:`<b>${k}</b><i class="lt">${e}</i>`}</span><span class="meta lt" id="m${b}"></span></summary><div class="bkb"><i id="bb${b}"></i></div>
@@ -1821,8 +1824,8 @@ function renderQ(){
   top=`<div class="j1 lt">DAY</div><div class="j2 lt"${ST.lang==="en"?"":` data-ch="${JSON.stringify(nx.ch)}" data-lg="en"`}>${ST.lang==="en"?"":passOne(nx.ch,"en")}</div><div class="j5 lt">${nx.k.slice(5).replace("-",".")} ${ST.lang==="en"?WD[dt.getDay()]:DN[dt.getDay()]}</div><div class="j3 lt">${String(nx.n).padStart(2,"0")}</div><h1 class="j4" data-ch="${JSON.stringify(nx.ch)}" data-lg="${ST.lang}">${passOne(nx.ch,ST.lang)}</h1><div class="j6">${msg}</div>`}
  else top=`<div class="j1 lt">DAY</div><div class="j2 lt"></div><div class="j5 lt"></div><div class="j3 lt">${String(days.length).padStart(2,"0")}</div><h1 class="j4">${tr("q_all")}</h1><div class="j6"></div>`;
  let h=`<section class="jh">${HD(`<div class="jpw">${pcH}</div>`)}<div class="jgr">${top}</div><div class="jbar"><i style="width:${Math.min(100,pc)}%"></i></div><div class="jnum"><span>${tr("q_prog",nx?nx.n:days.length,days.length)} · <span class="lt">${tr("jch",fmt(rc),fmt(tc))}</span></span><span class="lt">${pc.toFixed(1)}\u00a0%</span></div></section><div class="jgw"><button class="jgo" id="qgo">${tr("q_go")}</button></div>`;
- if(un.length)h+=`<section id="qsU" class="js"><div class="lv1 jl"><h2>${tr("q_un")}</h2>${tr("q_un_e")?`<i class="je lt">${tr("q_un_e")}</i>`:""}${rd.length?jmp("R",false):""}</div><div class="ql">${sec("U",um)}</div></section>`;
- if(rd.length)h+=`<section id="qsR" class="js"><div class="lv1 jl"><h2>${tr("q_rd")}</h2>${tr("q_rd_e")?`<i class="je lt">${tr("q_rd_e")}</i>`:""}${un.length?jmp("U",true):""}</div><div class="ql">${sec("R",rm)}</div></section>`;
+ if(un.length)h+=`<section id="qsU" class="js"><div class="lv1 jl"><h2>${tr("q_un")}${tr("q_un_e")?"":rd.length?jmp("R",false):""}</h2>${tr("q_un_e")?`<i class="je lt">${tr("q_un_e")}${rd.length?jmp("R",false):""}</i>`:""}</div><div class="ql">${sec("U",um)}</div></section>`;
+ if(rd.length)h+=`<section id="qsR" class="js"><div class="lv1 jl"><h2>${tr("q_rd")}${tr("q_rd_e")?"":un.length?jmp("U",true):""}</h2>${tr("q_rd_e")?`<i class="je lt">${tr("q_rd_e")}${un.length?jmp("U",true):""}</i>`:""}</div><div class="ql">${sec("R",rm)}</div></section>`;
  card.innerHTML=h;fitQ();requestAnimationFrame(fitQ)}
 function passLinesL(ch,lg){const g=[];ch.forEach(([b,i])=>{const l=g[g.length-1];if(l&&l.b===b&&l.z===i-1)l.z=i;else g.push({b,a:i,z:i})});
  const bk=[];g.forEach(x=>{const r=x.a===x.z?`${x.a+1}`:`${x.a+1}–${x.z+1}`,l=bk[bk.length-1];if(l&&l.b===x.b)l.r.push(r);else bk.push({b:x.b,r:[r]})});
