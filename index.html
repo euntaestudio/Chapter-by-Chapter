@@ -377,7 +377,7 @@ html[lang=en] body{font-family:"Lora","Gowun Dodum",system-ui,sans-serif}
 .jpw{position:relative}
 .jpn{border:0;background:none;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;line-height:1.5;color:var(--mute);cursor:pointer}
 .jpn1{cursor:default}
-.jpn .cv{vertical-align:0;transform:translateY(2px)}
+.jpn .cv{vertical-align:0;transform:translateY(-0.6px)}
 .jpw .qmenu{left:auto;right:0;top:calc(100% + 2px)}
 .jnone{margin:36px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
 .jgr{margin-top:36px;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center}
@@ -602,7 +602,7 @@ html[lang=en] #pop .vt{letter-spacing:0!important}
 #vp .jl>.bcn{margin-left:auto}
 #vp .jjp{margin:0 0 0 -8px;width:24px;height:27px;border:0;border-radius:0;background:none;padding:0;display:inline-flex;align-items:flex-start;justify-content:center;color:var(--mute);transform:none;position:static;align-self:baseline}
 #vp .jjp::before{display:none}
-#vp .jjp .cv{width:16px;height:16px;vertical-align:0;transform:translateY(5.2px)}
+#vp .jjp .cv{width:16px;height:16px;vertical-align:0;transform:translateY(1.9px)}
 /* 하단 탭 바: 아이콘 사이 빈 간격을 똑같이 (그려진 모양 기준으로 잰 값, 0.102) */
 .tabs #tp svg{transform:translateX(-.1px)}
 .tabs #tc svg{transform:translateX(1.25px)}
@@ -1101,6 +1101,12 @@ html[lang=en] #qcard .j5{top:-2px!important;position:relative!important}
 main:has(#vf:not([hidden]) #hsrc[hidden]){padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))!important}
 #vf .fnote[data-t=fnote],html[lang=en] #vf .fnote[data-t=fnote]{margin-top:35px!important}
 #vf #hsrc,html[lang=en] #vf #hsrc{margin:40px 0 0!important}
+/* 2026.12.30 Tae: 플랜 수정 문단은 억지 줄바꿈 없이 · 책장 구약·신약 장 수 15 · 묶음 제목(한글) 18 */
+#pre#pre{text-wrap:wrap!important}
+#vp #pco,#vp #pcn{font-size:15px!important;margin-bottom:-4.5px!important;position:relative;top:-2px}
+main#scr:has(#vs:not([hidden])){padding-bottom:calc(47px + env(safe-area-inset-bottom,0px))!important}
+html[lang=ko] #vp .bsec .jl h2,html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{font-size:18px!important;margin-block:-2.25px!important;position:relative}
+html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{top:3.25px}
 </style>
 <style>/* ver 0.137 하단 바 고정: 문서는 고정, main만 스크롤 */
 html{overflow:hidden!important;height:100%;scroll-padding-top:0}body{overflow:hidden;height:100%;padding:0!important}
@@ -1502,7 +1508,7 @@ document.getElementById("top").onclick=()=>SCR.scrollTo({top:0,behavior:matchMed
 const TB={tp:"vp",tc:"vc",tl:"vl",tq:"vq",ts:"vs"};
 Object.keys(TB).forEach(id=>document.getElementById(id).addEventListener("click",()=>{
  for(const t in TB){const on=t===id;if(t==="tq"&&!on){QOPEN=null;QMORE.clear()}document.getElementById(t).setAttribute("aria-selected",on);document.getElementById(TB[t]).hidden=!on}
- if(id==="tc")renderCal();if(id==="tl")renderPlan();if(id==="tq")renderQ();document.getElementById("top").hidden=id!=="tp"&&id!=="tq";SCR.scrollTo(0,0)}));
+ if(id==="tc")renderCal();if(id==="tl"){if(!vf.hidden)showForm(false);renderPlan()}if(id==="tq")renderQ();document.getElementById("top").hidden=id!=="tp"&&id!=="tq";SCR.scrollTo(0,0)}));
 /* 설정 */
 const SKEY="bible-settings-v1";let ST={dev:false,bt:50,link:true,rc:true,nr:false,nv:false,lang:"ko",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"};
 try{ST={...ST,...(JSON.parse(localStorage.getItem(SKEY)||"{}")||{})};if(ST.btd!==1){ST.bt=50;ST.btd=1;localStorage.setItem(SKEY,JSON.stringify(ST))}}catch(e){}
@@ -1525,7 +1531,7 @@ ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진�
  main_off:"대표 플랜 해제",main_on:"대표 플랜으로 설정",drag:"순서 바꾸기",edit:"수정",
  needk:(daily,x)=>`통독표 순서대로 목표일에 맞춰 ${daily?"하루":"읽는 날마다"} 약 ${x}장씩 나눠요.`,need:(daily,f,x)=>`목표일에 맞춰 ${daily?"하루":"읽는 날마다"} 약 ${x}장씩 나눠요. 날마다 절 수를 비슷하게 하고, 되도록 하루에 한 권만 읽게 해요.`,
  t_eq:d=>`현재 페이스대로라면 ${d}에 완독해요. 목표일과 딱 맞아요.`,t_ea:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 일찍 끝나요.`,
- t_la:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 늦지만, 읽을 빈도와 하루 분량을 우선해 계산했어요.`,
+ t_la:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 늦지만, 빈도와 분량을 우선해 계산했어요.`,
  L_range:(a,b,days)=>`${a} ~ ${b}${days?` (${days}일)`:""}`,L_am:n=>`하루 ${n}장`,L_ab:x=>`하루 약 ${x}장`,
  L_diff:(d,n,early)=>`목표일 ${d}보다 ${n}일 ${early?"일찍":"늦게"} 완독`,
  o_b:"성경 순서",o_c:"연대 순서",o_r:"목록 보기",r_all:"성경 전체",r_ot:"구약",r_nt:"신약",f_d:"매일",f_n:n=>`주${n}일`,
@@ -1574,7 +1580,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.140",CONTACT="euntaestudio@gmail.com";
+const APPV="0.141",CONTACT="euntaestudio@gmail.com";
 function applyBar(){}
 let vtn=0,vtt;const VF=document.getElementById("appv");VF.addEventListener("touchend",e=>{e.preventDefault();devTap()},{passive:false});VF.addEventListener("click",devTap);function devTap(){vtn++;clearTimeout(vtt);vtt=setTimeout(()=>{vtn=0},2000);if(vtn>=7){vtn=0;ST.dev=!ST.dev;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}applySt();showNote(tr(ST.dev?"dev_on":"dev_off"))}}
 document.getElementById("appv").textContent="ver "+APPV+(ST.dev?"  ·  "+tr("dev_lbl"):"");
@@ -1805,8 +1811,7 @@ function renderQ(){
   if(mon.length>2)h+=`<button class="qmore jmo" data-more="${key}"><span>${more?tr("q_less"):tr("q_more")}</span>${more?CHU(12):CHV(12)}</button>`;
   return h};
  /* 분량·빈도가 목표일과 안 맞는 플랜은 읽기 계획 카드처럼 여정에서도 목표일보다 며칠 늦는지 말함 */
- const ov=nx&&p.target&&p.target!=="tbd"?dayDiff(p.target,days[days.length-1].k):0;
- const lt=days.some(d=>d.k<todayK&&!isDone(p,d)),msg=ov>0&&!lt?tr("q_tgt",ov):statMsg(p,days,"q_behind"),lkd=linked(p),sq=lkd?seqOf(p):null;
+ const msg=planMsg(p),lkd=linked(p),sq=lkd?seqOf(p):null;
  const tc=lkd?sq.length:days.reduce((n,d)=>n+d.ch.length,0),rc=lkd?sq.filter(([b,i])=>isOn(b,i)).length:rd.reduce((n,d)=>n+d.ch.length,0),pc=pctOf(p);
  let top;
  if(nx){const dt=pdt(nx.k),ko=passLinesL(nx.ch,"ko"),en=passLinesL(nx.ch,"en"),ttl=ST.lang==="en"?en:ko;
@@ -1886,7 +1891,7 @@ function paceLines(p){
  let days=tbd?0:dayDiff(p.start,p.target)+1,end=p.target;
  if(cc&&cc.mode==="fin"){days=cc.cal;end=cc.end}
  if(p.re){const ds=planDays(p);end=ds.length?ds[ds.length-1].k:p.re.from;days=dayDiff(p.start,end)+1;if(p.re.bal){const u=ds.filter(d=>d.k>=p.re.from),x=u.reduce((n,d)=>n+d.ch.length,0)/(u.length||1);if(x%1)ab=x;else am=x||am}cc=tbd?null:{mode:"fin",diff:dayDiff(end,p.target)}}
- L.push(tr("L_range",dot(p.start),tbd?tr("tbd"):dot(end),days));
+ L.push(tr("L_range",dot(p.start),tbd?tr("tbd"):dot(p.target),tbd?0:dayDiff(p.start,p.target)+1));
  L.push(p.k?tr("hn"):p.order==="r"&&p.list&&p.list.length?(p.grp&&p.grp.length?p.grp.map(grpL).join(" · "):tr("r_pick",p.list.length)):RS[p.range]);L.push(f[2]);
  if(!am&&cc&&cc.mode==="fin")am=cc.am;L.push(ab?tr("L_ab",ab.toFixed(1)):am?tr("L_am",am):cc&&cc.mode==="need"?tr("L_ab",cc.x.toFixed(1)):tr("auto"));
  L.push(p.k?tr("hn_ord"):OR[p.order]);
@@ -1900,7 +1905,7 @@ function statMsg(p,days,bk){const un=days.filter(d=>!isDone(p,d));if(!un.length)
  if(p.start>todayK&&un.length===days.length)return tr("pl_start",dot(p.start));
  const late=un.filter(d=>d.k<todayK).length;if(late)return tr(bk,late);
  const a=days.filter(d=>d.k>todayK&&d.k<un[0].k).length;return a?tr("q_ahead",a):tr("q_onp")}
-function planMsg(p){const days=planDays(p);return days.length?statMsg(p,days,"pl_behind"):""}
+function planMsg(p){const days=planDays(p);if(!days.length)return"";/* 여정 카드와 읽기 계획 카드가 같은 문구를 씀 (2026.12.30 Tae) */const ov=days.some(d=>!isDone(p,d))&&p.target&&p.target!=="tbd"?dayDiff(p.target,days[days.length-1].k):0;return ov>0&&!days.some(d=>d.k<todayK&&!isDone(p,d))?tr("q_tgt",ov):statMsg(p,days,"q_behind")}
 function renderPlan(){
  const has=PACES.length>0,multi=PACES.length>1;
  document.getElementById("go").hidden=has;document.getElementById("pcs").hidden=!has;document.getElementById("padd").hidden=!has;vlm.classList.toggle("has",has);
@@ -1944,7 +1949,9 @@ function spreadRL(){const f=document.getElementById("vf");if(!f||f.hidden)return
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(spreadRL);addEventListener("resize",spreadRL);
 let EDX=null;const PRV={f:"d",a:"u"};
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
-document.addEventListener("focusin",e=>{if(!e.target.closest("#pfc,#pac"))return;const el=e.target.closest("#pfc,#pac");const go=()=>{const vv=window.visualViewport,r=el.getBoundingClientRect(),vh=vv?vv.height:innerHeight;if(r.bottom>vh-20)SCR.scrollBy({top:r.bottom-vh+60,behavior:"smooth"})};setTimeout(go,350);if(window.visualViewport)visualViewport.addEventListener("resize",go,{once:true})});
+const kbUp=el=>{if(!el.contains(document.activeElement))return;SCR.style.setProperty("padding-bottom","60vh","important");SCR.scrollBy(0,el.getBoundingClientRect().top-Math.round(innerHeight*.3))};
+document.addEventListener("focusin",e=>{const el=e.target.closest("#pfc,#pac");if(!el)return;kbUp(el);setTimeout(()=>kbUp(el),350)});
+document.addEventListener("focusout",e=>{if(e.target.closest("#pfc,#pac"))setTimeout(()=>{const a=document.activeElement;if(!(a&&a.closest&&a.closest("#pfc,#pac")))SCR.style.removeProperty("padding-bottom")},50)});
 function openForm(id){UNDO=null;HIST=[];LASTP=null;EDIT=id||null;EDX=null;document.getElementById("pni").hidden=true;document.getElementById("pn").hidden=false;const base=EDIT?PACES.find(x=>x.id===EDIT):null;PL=base?{...base}:{...DEF,start:todayK};if(!PL.amt)PL.amt="u";document.getElementById("ftl").textContent=base?tr("form_edit"):tr("form_new");PRV.f=PL.freq==="x"?"d":PL.freq;PRV.a=PL.amt==="x"?"u":PL.amt;document.querySelector("#vf .fnote[data-t=fnote]").hidden=!!EDIT;fillPl();showForm(true);alignQ()}
 document.getElementById("go").onclick=()=>openForm();
 const inf=document.getElementById("inf"),wip=document.getElementById("wip");let INFCB=null;
