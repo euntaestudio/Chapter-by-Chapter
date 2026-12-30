@@ -1109,6 +1109,13 @@ html{overflow:hidden!important;height:100%;scroll-padding-top:0}body{overflow:hi
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:11;pointer-events:none}
 #vc,#dp .card{touch-action:pan-y}#vc *,#dp .card *{touch-action:pan-y}
 </style>
+<style>/* ver 0.138 연동 고리 12 → 15, 여정 플랜 고르기 창 글씨 15·체크 없음·바탕색, 굵기 (Tae 2026.12.30) */
+.pth2 .pchip svg{left:4.5px!important;top:4.5px!important;width:15px!important;height:15px!important;stroke-width:2!important}
+.qmenu{background:var(--bg)!important}.qmenu button{font-size:15px!important;font-weight:400!important;line-height:1.5!important;letter-spacing:0!important}
+#vp #bpct#bpct,#vp #bpct#bpct *{font-weight:500!important}
+#qcard#qcard .j3{font-weight:500!important}
+html body .tabs button[aria-selected=true],html body .tabs button[aria-selected=true] *{font-weight:400!important}
+</style>
 </head>
 <body><div id="spl" aria-hidden="true"><div class="sl1">Chapter<svg viewBox="0 0 20 30"><rect x="7.8" y="0" width="4.4" height="30" fill="#8C2333"/><rect x="0" y="8" width="20" height="4.4" fill="#8C2333"/></svg>Chapter</div><div class="sl2">1189</div><div class="slc">© 2026 euntae studio</div></div><script>/* 시작 화면: 아이폰 홈 화면 앱은 켜질 때 화면 높이 (innerHeight)가 늦게 정해져서, 그 값으로 자리를 잡으면 로고가 아래에 있다가 올라옴.
  그래서 바뀌지 않는 폰 화면 높이 (screen.height)와 상태 표시줄 높이로 처음부터 자리를 정하고, 높이가 정해진 뒤에 보여 줌 */
@@ -1453,7 +1460,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.137",CONTACT="euntaestudio@gmail.com";
+const APPV="0.138",CONTACT="euntaestudio@gmail.com";
 function applyBar(){}
 let vtn=0,vtt;const VF=document.getElementById("appv");VF.addEventListener("touchend",e=>{e.preventDefault();devTap()},{passive:false});VF.addEventListener("click",devTap);function devTap(){vtn++;clearTimeout(vtt);vtt=setTimeout(()=>{vtn=0},2000);if(vtn>=7){vtn=0;ST.dev=!ST.dev;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}applySt();showNote(tr(ST.dev?"dev_on":"dev_off"))}}
 document.getElementById("appv").textContent="ver "+APPV+(ST.dev?"  ·  "+tr("dev_lbl"):"");
@@ -1666,7 +1673,7 @@ function renderQ(){
  const p=qcur();QID=p.id;
  const days=planDays(p);
  const pi=PACES.indexOf(p),pnm=escH(paceTitle(p,pi));
- const pcH=PACES.length>1?`<button class="jpn" id="qpn" aria-haspopup="listbox" aria-expanded="false"><span>${pnm}</span>${CHV(12)}</button><div class="qmenu" id="qmenu" role="listbox" hidden>${PACES.map((x,i)=>`<button role="option" data-q="${x.id}" aria-selected="${x.id===p.id}">${escH(paceTitle(x,i))}${x.id===p.id?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg>':""}</button>`).join("")}</div>`:`<button class="jpn jpn1" id="qpn1">${pnm}</button>`;
+ const pcH=PACES.length>1?`<button class="jpn" id="qpn" aria-haspopup="listbox" aria-expanded="false"><span>${pnm}</span>${CHV(12)}</button><div class="qmenu" id="qmenu" role="listbox" hidden>${PACES.map((x,i)=>`<button role="option" data-q="${x.id}" aria-selected="${x.id===p.id}">${escH(paceTitle(x,i))}</button>`).join("")}</div>`:`<button class="jpn jpn1" id="qpn1">${pnm}</button>`;
  if(!days.length){card.innerHTML=`<section class="jh">${HD(`<div class="jpw">${pcH}</div>`)}<p class="jnone">${tr("pv_none")}</p></section>`;return}
  const wk=WD,un=[],rd=[];days.forEach(d=>(isDone(p,d)?rd:un).push(d));
  const nx=un[0];
