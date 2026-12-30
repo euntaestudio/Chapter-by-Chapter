@@ -377,7 +377,7 @@ html[lang=en] body{font-family:"Lora","Gowun Dodum",system-ui,sans-serif}
 .jpw{position:relative}
 .jpn{border:0;background:none;padding:0;min-height:36px;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:12px;line-height:1.5;color:var(--mute);cursor:pointer}
 .jpn1{cursor:default}
-.jpn .cv{vertical-align:0;transform:translateY(2px)}
+.jpn .cv{vertical-align:0;transform:translateY(-0.6px)}
 .jpw .qmenu{left:auto;right:0;top:calc(100% + 2px)}
 .jnone{margin:36px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
 .jgr{margin-top:36px;display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:center}
@@ -602,7 +602,7 @@ html[lang=en] #pop .vt{letter-spacing:0!important}
 #vp .jl>.bcn{margin-left:auto}
 #vp .jjp{margin:0 0 0 -8px;width:24px;height:27px;border:0;border-radius:0;background:none;padding:0;display:inline-flex;align-items:flex-start;justify-content:center;color:var(--mute);transform:none;position:static;align-self:baseline}
 #vp .jjp::before{display:none}
-#vp .jjp .cv{width:16px;height:16px;vertical-align:0;transform:translateY(5.2px)}
+#vp .jjp .cv{width:16px;height:16px;vertical-align:0;transform:translateY(1.9px)}
 /* 하단 탭 바: 아이콘 사이 빈 간격을 똑같이 (그려진 모양 기준으로 잰 값, 0.102) */
 .tabs #tp svg{transform:translateX(-.1px)}
 .tabs #tc svg{transform:translateX(1.25px)}
@@ -1531,7 +1531,7 @@ ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진�
  main_off:"대표 플랜 해제",main_on:"대표 플랜으로 설정",drag:"순서 바꾸기",edit:"수정",
  needk:(daily,x)=>`통독표 순서대로 목표일에 맞춰 ${daily?"하루":"읽는 날마다"} 약 ${x}장씩 나눠요.`,need:(daily,f,x)=>`목표일에 맞춰 ${daily?"하루":"읽는 날마다"} 약 ${x}장씩 나눠요. 날마다 절 수를 비슷하게 하고, 되도록 하루에 한 권만 읽게 해요.`,
  t_eq:d=>`현재 페이스대로라면 ${d}에 완독해요. 목표일과 딱 맞아요.`,t_ea:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 일찍 끝나요.`,
- t_la:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 늦지만, 읽을 빈도와 하루 분량을 우선해 계산했어요.`,
+ t_la:(d,n)=>`현재 페이스대로라면 ${d}에 완독해요. 목표일보다 ${n}일 늦지만, 빈도와 분량을 우선해 계산했어요.`,
  L_range:(a,b,days)=>`${a} ~ ${b}${days?` (${days}일)`:""}`,L_am:n=>`하루 ${n}장`,L_ab:x=>`하루 약 ${x}장`,
  L_diff:(d,n,early)=>`목표일 ${d}보다 ${n}일 ${early?"일찍":"늦게"} 완독`,
  o_b:"성경 순서",o_c:"연대 순서",o_r:"목록 보기",r_all:"성경 전체",r_ot:"구약",r_nt:"신약",f_d:"매일",f_n:n=>`주${n}일`,
