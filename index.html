@@ -1114,8 +1114,16 @@ html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #
 #vp#vp .jl[data-jt]{padding-bottom:9.75px!important}html[lang=en] #vp#vp .jl[data-jt]{padding-bottom:8.5px!important}
 #vq#vq #qsU .jl .jjp .cv,#vq#vq #qsR .jl .jjp .cv{top:-.7px!important}
 #vp#vp .jl .jjp,#vq#vq .jl .jjp{padding-left:8px}
-main#scr:has(#vq:not([hidden])){padding-bottom:calc(63px + env(safe-area-inset-bottom,0px))!important}
-main#scr:has(#vp:not([hidden])){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
+#vp#vp p.note{margin-top:7.8px!important}
+#vs#vs #verf{position:relative;top:-5.35px}
+#vp#vp p.note{white-space:pre-line;text-align:center}
+html[lang=ko] #vq#vq .jgw{margin-top:24px!important}html[lang=ko] #vq#vq .jgw+.js{margin-top:15.25px!important}
+html[lang=en] #vq#vq .jgw{margin-top:22.6px!important}html[lang=en] #vq#vq .jgw+.js{margin-top:15.6px!important}
+html[lang=ko] #vp#vp .bgw{margin-top:18.5px!important}html[lang=ko] #vp#vp .bgw+#list .bsec:first-child{margin-top:12.9px!important}
+html[lang=en] #vp#vp .bgw{margin-top:17.05px!important}html[lang=en] #vp#vp .bgw+#list .bsec:first-child{margin-top:12.05px!important}
+html[lang=ko] #vp#vp .bsb{margin-top:26.25px!important}html[lang=ko] #vp#vp .bst{margin-top:22.75px!important}html[lang=ko] #vp#vp .bst small{margin-top:11.25px!important}
+html[lang=en] #vp#vp .bsb{margin-top:23.35px!important}html[lang=en] #vp#vp .bst{margin-top:18.85px!important}html[lang=en] #vp#vp .bst small{margin-top:10.3px!important}
+main#scr:has(#vp:not([hidden])){padding-bottom:calc(27px + env(safe-area-inset-bottom,0px))!important}
 main#scr:has(#vl:not([hidden]) #pcs:not([hidden])){padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))!important}
 main#scr:has(#vc:not([hidden])){padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))!important}html[lang=en] #vp#vp #sec0 .jl .jjp .cv{top:-1.5px!important}
 </style>
@@ -1535,7 +1543,7 @@ try{ST={...ST,...(JSON.parse(localStorage.getItem(SKEY)||"{}")||{})};if(ST.btd!=
 /* ===== i18n ===== */
 const I={
 ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진행률",sw:"장·절 표시",pgo:"지금 읽는 곳으로",s_cv:"책장 장·절 표시",cv_d:"책장에 장·절 수를 보여 줄지 골라 주세요.",cv_on:"표시",cv_off:"표시 안 함",
- note:"진행률은 절 수로 계산해요. 번역마다 절 구분이 조금 다를 수 있어요.",
+ note:"진행률은 절 수로 계산해요.\n번역마다 절 구분이 조금 다를 수 있어요.",
  prev_m:"이전 달",next_m:"다음 달",prev_y:"이전 해",next_y:"다음 해",go:"새 플랜 정하기",add:"새 플랜 추가",back:"뒤로",done:"완료",top:"맨 위로",
  pace:"플랜",pace_ph:"입력",pace_aria:"플랜 이름",start:"시작일",target:"목표일",range:"읽을 범위",freq:"읽을 빈도",amt:"하루 분량",order:"읽을 순서",
  all:"전체",ot:"구약",nt:"신약",daily:"매일",d5:"주5일",d3:"주3일",other:"기타",tbd:"미정",auto:"자동",c1:"1장",c3:"3장",c5:"5장",bible:"성경순",chrono:"연대순",pick:"목록 보기",nm_l:"이름",r_list:"목록에서 선택",
@@ -1562,7 +1570,7 @@ ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진�
  pdate:(m,d,w,y)=>`${y}.${pad(m)}.${pad(d)}  ${["일","월","화","수","목","금","토"][w]}`,vref:v=>`${v[0]} · ${v[1]}`,
  s_lang:"언어",s_theme:"테마",s_ver:"버전",q_go:"오늘 날짜로 이동",p_new:"새 플랜",f_save:"저\u00a0 \u00a0장",f_undo:"되돌리기",lk_msg:"대표 플랜으로 설정하고, 책장과 연동했어요.",q_nom:"대표 플랜이 없어요.",q_pick:"대표 플랜 설정",ul_msg:"대표 플랜을 해제했어요.",pd_per:"기간",pd_rng:"범위",pd_frq:"빈도",pd_amt:"분량",pd_ord:"순서",pd_tgt:"목표일",pd_fin:"예상 완독일",rc_s:"다시 계산",hn_h:"통독표",hn_ord:"통독표 순",hn:"1년 통독",hn_src:"출처 :\u00a0\u00a0낮은마음하나교회",pl_behind:n=>`${n}일 늦어졌어요.`,pl_start:d=>`${d}에 시작해요.`,q_today:"오늘",jch:(c,t)=>`${c} / ${t}장`,q_more:"더 보기",q_less:"접기",undo:"되돌리기",q_prog:(n,t)=>`${t}일 중 ${n}일째`,q_ahead:n=>`${n}일 앞서 가고 있어요.`,q_onp:"딱 맞게 가고 있어요!",q_behind:n=>`${n}일 늦어졌어요. 천천히 가요.`,q_tgt:n=>`목표일보다 ${n}일 늦어요.`,r_fsz:"글씨 크기",g_esv:"영어 성경 (ESV)",r_esv:"ESV 연결",esv_save:"저장",esv_test:"연결 테스트",esv_vc:"절 수 확인 (ESV)",esv_copy:"결과 복사",esv_vc_run:(i,n)=>`절 수를 확인하고 있어요. (${i}/${n})`,esv_vc_done:(d,m)=>`확인했어요. 앱 표와 다른 장 ${d}곳`+(m?`, 확인 못 한 장 ${m}곳.`:"."),esv_copied:"복사했어요.",esv_clear:"삭제",esv_note:"ESV 키를 입력해 주세요. Token이라는 글자는 빼도 돼요. 키는 이 기기에만 저장돼요. 개인 용도로만 써 주세요.",esv_ph:"ESV 키",esv_badurl:"https:// 로 시작하는 주소를 넣어 주세요.",esv_set:"설정됨",esv_unset:"미설정",esv_ok:"연결됐어요.",esv_empty:"ESV 키를 입력해 주세요.",esv_saved:"저장했어요.",esv_cleared:"삭제했어요.",esv_wait:"확인 중이에요. 기다려 주세요.",esv_401:"키가 맞지 않아요. 다시 확인해 주세요.",esv_429:"요청 한도를 넘었어요. 잠시 후 다시 해 보세요.",esv_net:"요청을 보내지 못했어요. 이 화면에서 외부 요청이 막혔거나 인터넷 문제일 수 있어요.",v_std:"기본",q_un:"읽을말씀",q_un_e:"To Read",q_rd:"읽은말씀",q_rd_e:"Read",q_y:y=>`${y}년`,q_all:"모두 읽었어요.",q_nop:"플랜을 먼저 만들어 주세요.",q_t:"여정",bl_hint:"읽을 묶음을 순서대로 눌러 주세요. 여러 개를 고를 수 있어요.",bl_clear:"초기화",r_pick:n=>`선택한 ${n}권`,g0:"모세오경",g1:"역사서",g2:"시가서",g3:"대선지서",g4:"소선지서",g5:"복음서",g6:"역사서",g7:"서신서",g8:"예언서",g_acc:"계정",g_data:"데이터",g_noti:"알림",g_gen:"일반",g_bib:"성경",s_votd:"오늘의 말씀",vd2:"두 가지",vd_cap:"함께 볼 영어 역본",vd_none:"없음",v_fail:"ESV 본문을 불러오지 못했어요.",g_plan:"연동",g_app:"앱",r_me:"나의 정보",r_sub:"구독 관리",r_exp:"내보내기",r_imp:"가져오기",r_rst:"초기화",r_nrd:"읽기 알림",r_nrep:"반복",r_ntime:"시간",v_daily:"매일",v_time:"오전 8:00",r_nvs:"오늘의 말씀 알림",r_link:"책장·플랜 연동",r_wk:"한 주의 시작",v_sun:"일요일",v_mon:"월요일",g_disp:"화면",g_reg:"언어 및 지역",r_ver:"앱 버전",r_rate:"평가하기",r_priv:"개인정보 처리방침",r_ctc:"문의하기",pv_none:"계획을 만들 수 없어요. 읽기 계획에서 목표일, 읽을 빈도, 하루 분량을 확인해 주세요.",exp_done:"백업 파일을 내보냈어요.",exp_fail:"백업 파일을 만들지 못했어요. 다시 시도해 주세요.",rc_t:"다시 계산하기",rst_q:"모든 기록을 삭제할까요?",rst_b:"읽은 장, 달력 표시, 플랜이 모두 삭제돼요.<br>설정은 그대로 남고, 되돌릴 수 없어요.",rst_ok:"삭\u00a0 \u00a0제",rst_no:"취\u00a0 \u00a0소",r_dchk:"문구 체크",d_m1:"−1일",d_t0:"오늘",d_p1:"+1일",d_bar:(t,o)=>`문구 체크 중 · ${t} (${o}일)`,g_dev:"개발자",r_bkt:"백업 알림 띄워 보기",dev_lbl:"개발자 모드",rc_d:n=>`남은 ${fmt(n)}장을 어떻게 나눌지 골라 주세요.`,rc_a:n=>`하루 분량 유지 (하루 ${n}장)`,rc_as:d=>`${d}에 다 읽어요.`,rc_b:d=>`목표일 유지 (${d})`,rc_b0:"목표일 유지",rc_bs:n=>`하루 ${n}장씩 읽어요.`,rc_bx_tbd:"목표일이 정해지지 않았어요.",rc_bx_past:"목표일이 지났어요.",rc_undo:"처음 계획으로 되돌리기",rc_none:"남은 장이 없어요.",rc_ok:"적\u00a0 \u00a0용",rc_done:"계획을 다시 계산했어요.",rc_undone:"처음 계획으로 되돌렸어요.",r_bk:"백업 알림",bk_t:"백업할 때가 됐어요.",bk_b:"마지막 백업 후 30일이 지났어요. 백업 파일은 ‘파일’ 앱에 저장해 두세요.",bk_note:"설정 > 알림에서 백업 알림을 끄고 켤 수 있어요.",bk_yt:"1년 동안 백업하지 않았어요.",bk_yb:"마지막 백업 후 1년이 지났어요. 기록을 잃지 않도록 백업 파일을 만들어 두세요.",bk_later:"30일 뒤 알림",bk_now:"지금 백업",imp_q:"가져오면 지금 기록이 백업 내용으로 바뀌어요. 계속할까요?",imp_bad:"백업 파일을 읽을 수 없어요.",pv_chk:"읽음 표시",verL:[["RNKSV","새번역","새번역"],["KRV","개역한글","개역한글"]]},
 en:{tab_p:"Bookshelf",tab_c:"Calendar",tab_l:"Reading Plan",tab_s:"Settings",ttl:"Progress",sw:"Show Chapters and Verses",pgo:"Go to Current Chapter",s_cv:"Chapters & Verses on Bookshelf",cv_d:"Choose whether Bookshelf shows chapter and verse counts.",cv_on:"Show",cv_off:"Hide",
- note:"Progress is measured by verse counts. Verse divisions may differ slightly between translations.",
+ note:"Progress is measured by verse counts.\nVerse divisions vary slightly by translation.",
  prev_m:"Previous month",next_m:"Next month",prev_y:"Previous year",next_y:"Next year",go:"Set a New Plan",add:"Add a New Plan",back:"Back",done:"Done",top:"Back to Top",
  pace:"Plan",pace_ph:"Enter",pace_aria:"Plan name",start:"Start Date",target:"Target Date",range:"Range",freq:"Days per Week",amt:"Chapters per Day",order:"Order",
  all:"All",ot:"OT",nt:"NT",daily:"Daily",d5:"5 Days",d3:"3 Days",other:"Other",tbd:"TBD",auto:"Auto",c1:"1 ch",c3:"3 ch",c5:"5 ch",bible:"Book",chrono:"Chrono",pick:"From List",nm_l:"Name",r_list:"From List",
