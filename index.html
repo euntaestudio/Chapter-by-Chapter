@@ -856,8 +856,8 @@ html:not([lang=en]) #vf .seg span.sl,html:not([lang=en]) #vf .seg button[aria-pr
 #rcp .rcd,.rco b,.rco span,#bl .blb,#vc #cal .d .n{line-height:1.5!important}
 .pth2 .pchip{width:24px!important;height:24px!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mute);margin-right:-3px;position:relative}.pth2 .pchip.on{color:var(--acc)}
 .pth2 .pchip svg{position:absolute;left:6px;top:6px;width:12px;height:12px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.pth2 .pchip::after{content:"";position:absolute;inset:-10px -9px}
-html[lang=ko] .pdl{grid-template-columns:95px minmax(0,1fr)!important}
-html[lang=ko] .pth2 .pno{width:85px!important}
+html[lang=ko] .pdl{grid-template-columns:80px minmax(0,1fr)!important}
+html[lang=ko] .pth2 .pno{width:70px!important}
 #vq .hd .hn{top:-0.75px!important;position:relative!important}
 #vq .jpw{top:-0.25px!important;position:relative!important}
 #vq .jgr{margin-top:30px!important}
@@ -1104,7 +1104,7 @@ main:has(#vf:not([hidden]) #hsrc[hidden]){padding-bottom:calc(58px + env(safe-ar
 /* 2026.12.30 Tae: 플랜 수정 문단은 억지 줄바꿈 없이 · 책장 구약·신약 장 수 15 · 묶음 제목(한글) 18 */
 #pre#pre{text-wrap:wrap!important}
 #vp #pco,#vp #pcn{font-size:15px!important;margin-bottom:-4.5px!important;position:relative;top:-2px}
-main#scr:has(#vs:not([hidden])){padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+main#scr:has(#vs:not([hidden])){padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))!important}
 html[lang=ko] #vp .bsec .jl h2,html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{font-size:18px!important;margin-block:-2.25px!important;position:relative}
 html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{top:3.25px}
 /* 화살표는 영어 글씨에 직접 붙여 그 글씨 높이의 가운데에 둠. 빈 버튼의 기준선은 브라우저마다 달라서 쓰지 않음 (2026.12.30 Tae) */
@@ -1112,7 +1112,12 @@ html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #
 #vp#vp .jl .jjp,#vq#vq .jl .jjp{position:absolute!important;left:100%;top:50%;width:44px;height:32px;margin:-16px 0 0!important;padding:0 0 0 4px;display:flex;align-items:center;justify-content:flex-start;transform:none}
 #vp#vp .jl .jjp .cv,#vq#vq .jl .jjp .cv{transform:none!important;position:relative!important;top:0!important;margin:0!important}
 #vp#vp .jl[data-jt]{padding-bottom:9.75px!important}html[lang=en] #vp#vp .jl[data-jt]{padding-bottom:8.5px!important}
-#vq#vq #qsU .jl .jjp .cv,#vq#vq #qsR .jl .jjp .cv{top:-.7px!important}html[lang=en] #vp#vp #sec0 .jl .jjp .cv{top:-1.5px!important}
+#vq#vq #qsU .jl .jjp .cv,#vq#vq #qsR .jl .jjp .cv{top:-.7px!important}
+#vp#vp .jl .jjp,#vq#vq .jl .jjp{padding-left:8px}
+main#scr:has(#vq:not([hidden])){padding-bottom:calc(63px + env(safe-area-inset-bottom,0px))!important}
+main#scr:has(#vp:not([hidden])){padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))!important}
+main#scr:has(#vl:not([hidden]) #pcs:not([hidden])){padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))!important}
+main#scr:has(#vc:not([hidden])){padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))!important}html[lang=en] #vp#vp #sec0 .jl .jjp .cv{top:-1.5px!important}
 </style>
 <style>/* ver 0.137 하단 바 고정: 문서는 고정, main만 스크롤 */
 html{overflow:hidden!important;height:100%;scroll-padding-top:0}body{overflow:hidden;height:100%;padding:0!important}
@@ -1931,7 +1936,7 @@ function renderPlan(){
  document.getElementById("pnew").hidden=!has;
  const DT=[tr("pd_per"),tr("pd_rng"),tr("pd_ord"),tr("pd_frq"),tr("pd_amt")];
  document.getElementById("pcs").innerHTML=PACES.map((p,i)=>{const L=paceLines(p),lk=linked(p),v=pctOf(p),st=planMsg(p);
-  const rows=L.map((t,j)=>j===L.wide?`<dt class="d3">${tr("pd_fin")}</dt><dd>${t}</dd>`:`<dt>${jl(DT[j]||"")}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
+  const rows=L.map((t,j)=>j===L.wide?(ST.lang==="ko"?`<dt>${jl("완독")}</dt><dd>${t} 예상</dd>`:`<dt class="d3">${tr("pd_fin")}</dt><dd>${t}</dd>`):`<dt>${jl(DT[j]||"")}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
   return `<section class="psc pl2" data-id="${p.id}"><div class="pth2"><span class="pno">${jl(tr("nm_l"))}</span><h2>${escH(paceTitle(p,i))}</h2><button class="pchip${p.main?" on":""}" data-set="${p.id}" aria-pressed="${!!p.main}" aria-label="${p.main?tr("main_off"):tr("main_on")}">${p.main?ICL:ICU}</button>${multi?`<button class="ib grip" data-drag="${p.id}" aria-label="${tr("drag")}">${ICG}</button>`:""}</div><dl class="pdl">${rows}</dl><div class="pbar${lk?"":" off"}"><i style="width:${v}%"></i></div><div class="pst"><span>${st}</span><span class="lt${lk?" on":""}">${v.toFixed(1)}\u00a0%</span></div><div class="pft"><div><button class="plk" data-rc="${p.id}">${tr("rc_s")}</button><i></i><button class="plk" data-edit="${p.id}">${tr("edit")}</button><i></i><button class="plk del" data-del="${p.id}">${tr("del")}</button></div></div></section>`}).join("");
 }
 let HIST=[],LASTP=null,HT=0,UNDOING=false;
