@@ -117,7 +117,7 @@ summary:focus-visible,.c:focus-visible,.all:focus-visible{outline:2px solid var(
 .pv.act{color:var(--acc);font-weight:500}
 .qbox{gap:0}.qcap{font-size:12px;color:var(--mute);margin:0 0 8px}
 .qg6{display:grid;grid-template-columns:repeat(3,84px);justify-content:center;gap:6px}.qg6 .chip{padding:4px 0 3px;text-align:center}.qg6 .qt{display:inline-block;letter-spacing:var(--ls);margin-right:calc(-1*var(--ls))}#dp .qg6 .qt{letter-spacing:.1em;margin-right:-.1em}#dp .qg6{justify-content:space-between}#dp .wd{margin-bottom:6px}#dp.t1 .wd{margin-bottom:3px}.qg6 .qj i{font-style:normal}.qg6 .qj{display:inline-flex;justify-content:space-between;letter-spacing:0;margin-right:0}
-#dp{z-index:25;display:block;padding:0;background:rgba(10,14,24,.28)}#dp .card{position:absolute;margin:0;border-radius:0 0 18px 18px;transform:translateY(-10px);overflow-y:auto}#dp.on .card{transform:none}
+#dp{z-index:25;display:block;padding:0}#dp .card{position:absolute;margin:0;border-radius:0 0 18px 18px;transform:translateY(-10px);overflow-y:auto}#dp.on .card{transform:none}
 .all.ta{margin:-4px 0 6px auto}.cnt{text-align:right;color:var(--mute);font-size:12px;line-height:1.3;margin:9px 0 0}.all.cl{margin:0 0 0 auto}
 .en{margin-left:4px}.mb{position:relative;padding:6px 11.3px 6px 8.7px}.mb svg{position:absolute;left:calc(100% - 5.3px);top:50%;transform:translateY(calc(-50% + 1.2px))}.lv1 .jump{transform:translateY(2.4px)}.dpok{position:absolute;top:2px;right:6px;width:34px;height:34px;border:0;background:none;color:var(--bur);display:grid;place-items:center;padding:0;cursor:pointer}.dpok svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.dpok:focus-visible{outline:2px solid var(--acc);outline-offset:1px}.pv.ph{padding:6px 0}.nd .c span{padding-bottom:1px}.c i{margin-top:2px}
 .dfoot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}.dfoot .qcap{margin:0}.dfoot .td{margin:0 0 0 auto}#dq[hidden]{display:none}
@@ -730,7 +730,7 @@ html,body{overscroll-behavior:none}
 #pop .ve{margin-top:28px!important;padding-top:23.5px!important}#pop .sft #vr{margin-top:16.5px}#pop .cross{margin-top:32px!important}#pop .ve:empty + .sft #vr{margin-top:16.5px}
 #plpb .psc{padding-top:26.5px!important}#plpb .pdl{margin-top:16px}
 #rsn{padding-top:3px!important;padding-bottom:1px!important}
-#pf [data-t=other],#pa [data-t=other]{position:relative;top:1px}
+#pf .sl.t2[data-t=other],#pa .sl.t2[data-t=other]{position:relative;top:1px}
 .cfb .chip{padding-top:8.5px!important;padding-bottom:5.5px!important}
 /* ver 0.121 (2026.12.28 월): 디자인 시안 반영, 오늘의 말씀 십자가 위치 */
 .tabs button{gap:5px!important}.tabs button[aria-selected=true]{color:var(--acc)!important}
@@ -856,8 +856,8 @@ html:not([lang=en]) #vf .seg span.sl,html:not([lang=en]) #vf .seg button[aria-pr
 #rcp .rcd,.rco b,.rco span,#bl .blb,#vc #cal .d .n{line-height:1.5!important}
 .pth2 .pchip{width:24px!important;height:24px!important;border:0!important;border-radius:0!important;background:none!important;color:var(--mute);margin-right:-3px;position:relative}.pth2 .pchip.on{color:var(--acc)}
 .pth2 .pchip svg{position:absolute;left:6px;top:6px;width:12px;height:12px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;overflow:visible}.pth2 .pchip::after{content:"";position:absolute;inset:-10px -9px}
-html[lang=ko] .pdl{grid-template-columns:95px minmax(0,1fr)!important}
-html[lang=ko] .pth2 .pno{width:85px!important}
+html[lang=ko] .pdl{grid-template-columns:80px minmax(0,1fr)!important}
+html[lang=ko] .pth2 .pno{width:70px!important}
 #vq .hd .hn{top:-0.75px!important;position:relative!important}
 #vq .jpw{top:-0.25px!important;position:relative!important}
 #vq .jgr{margin-top:30px!important}
@@ -1104,7 +1104,7 @@ main:has(#vf:not([hidden]) #hsrc[hidden]){padding-bottom:calc(58px + env(safe-ar
 /* 2026.12.30 Tae: 플랜 수정 문단은 억지 줄바꿈 없이 · 책장 구약·신약 장 수 15 · 묶음 제목(한글) 18 */
 #pre#pre{text-wrap:wrap!important}
 #vp #pco,#vp #pcn{font-size:15px!important;margin-bottom:-4.5px!important;position:relative;top:-2px}
-main#scr:has(#vs:not([hidden])){padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))!important}
+main#scr:has(#vs:not([hidden])){padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))!important}
 html[lang=ko] #vp .bsec .jl h2,html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{font-size:18px!important;margin-block:-2.25px!important;position:relative}
 html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #qsR .jl h2{top:3.25px}
 /* 화살표는 영어 글씨에 직접 붙여 그 글씨 높이의 가운데에 둠. 빈 버튼의 기준선은 브라우저마다 달라서 쓰지 않음 (2026.12.30 Tae) */
@@ -1112,7 +1112,20 @@ html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #
 #vp#vp .jl .jjp,#vq#vq .jl .jjp{position:absolute!important;left:100%;top:50%;width:44px;height:32px;margin:-16px 0 0!important;padding:0 0 0 4px;display:flex;align-items:center;justify-content:flex-start;transform:none}
 #vp#vp .jl .jjp .cv,#vq#vq .jl .jjp .cv{transform:none!important;position:relative!important;top:0!important;margin:0!important}
 #vp#vp .jl[data-jt]{padding-bottom:9.75px!important}html[lang=en] #vp#vp .jl[data-jt]{padding-bottom:8.5px!important}
-#vq#vq #qsU .jl .jjp .cv,#vq#vq #qsR .jl .jjp .cv{top:-.7px!important}html[lang=en] #vp#vp #sec0 .jl .jjp .cv{top:-1.5px!important}
+#vq#vq #qsU .jl .jjp .cv,#vq#vq #qsR .jl .jjp .cv{top:-.7px!important}
+#vp#vp .jl .jjp,#vq#vq .jl .jjp{padding-left:8px}
+#vp#vp p.note{margin-top:7.8px!important}
+#vs#vs #verf{position:relative;top:-5.35px}
+#vp#vp p.note{white-space:pre-line;text-align:center}
+html[lang=ko] #vq#vq .jgw{margin-top:24px!important}html[lang=ko] #vq#vq .jgw+.js{margin-top:15.25px!important}
+html[lang=en] #vq#vq .jgw{margin-top:22.6px!important}html[lang=en] #vq#vq .jgw+.js{margin-top:15.6px!important}
+html[lang=ko] #vp#vp .bgw{margin-top:18.5px!important}html[lang=ko] #vp#vp .bgw+#list .bsec:first-child{margin-top:12.9px!important}
+html[lang=en] #vp#vp .bgw{margin-top:17.05px!important}html[lang=en] #vp#vp .bgw+#list .bsec:first-child{margin-top:12.05px!important}
+html[lang=ko] #vp#vp .bsb{margin-top:26.25px!important}html[lang=ko] #vp#vp .bst{margin-top:22.75px!important}html[lang=ko] #vp#vp .bst small{margin-top:11.25px!important}
+html[lang=en] #vp#vp .bsb{margin-top:23.35px!important}html[lang=en] #vp#vp .bst{margin-top:18.85px!important}html[lang=en] #vp#vp .bst small{margin-top:10.3px!important}
+main#scr:has(#vp:not([hidden])){padding-bottom:calc(27px + env(safe-area-inset-bottom,0px))!important}
+main#scr:has(#vl:not([hidden]) #pcs:not([hidden])){padding-bottom:calc(42px + env(safe-area-inset-bottom,0px))!important}
+main#scr:has(#vc:not([hidden])){padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))!important}html[lang=en] #vp#vp #sec0 .jl .jjp .cv{top:-1.5px!important}
 </style>
 <style>/* ver 0.137 하단 바 고정: 문서는 고정, main만 스크롤 */
 html{overflow:hidden!important;height:100%;scroll-padding-top:0}body{overflow:hidden;height:100%;padding:0!important}
@@ -1484,7 +1497,7 @@ function sheetDrag(el,close){const c=el.querySelector(".card");let y0=null,dy=0;
  c.addEventListener("touchmove",e=>{if(y0===null)return;dy=Math.max(0,e.touches[0].clientY-y0);c.style.transform=`translateY(${dy}px)`;e.preventDefault()},{passive:false});
  c.addEventListener("touchend",()=>{if(y0===null)return;y0=null;c.style.transition="";c.style.transform="";if(dy>80)close()})}
 const rsp=document.getElementById("rsp"),closeRs=()=>rsp.classList.remove("on");
-sheetDrag(pop,()=>closePop());sheetDrag(rsp,closeRs);const plp=document.getElementById("plp"),closePlp=()=>plp.classList.remove("on");sheetDrag(plp,closePlp);plp.addEventListener("click",e=>{if(e.target===plp){closePlp();return}const b=e.target.closest("[data-rc],[data-edit],[data-del],[data-set]");if(!b)return;const a=["rc","edit","del","set"].find(k=>k in b.dataset);closePlp();if(a==="edit")document.getElementById("tl").click();const t=document.querySelector(`#pcs [data-${a}="${b.dataset[a]}"]`);if(t)t.click();if(a==="set")setTimeout(()=>{try{renderQ()}catch(e){}},0)});
+sheetDrag(pop,()=>closePop());sheetDrag(rsp,closeRs);const plp=document.getElementById("plp"),closePlp=()=>plp.classList.remove("on");sheetDrag(plp,closePlp);plp.addEventListener("click",e=>{if(e.target===plp){closePlp();return}const b=e.target.closest("[data-rc],[data-edit],[data-del],[data-set]");if(!b)return;const a=["rc","edit","del","set"].find(k=>k in b.dataset);closePlp();const fq=a==="edit"&&!document.getElementById("vq").hidden;if(a==="edit")document.getElementById("tl").click();const t=document.querySelector(`#pcs [data-${a}="${b.dataset[a]}"]`);if(t)t.click();if(fq)FROMQ=true;if(a==="set")setTimeout(()=>{try{renderQ()}catch(e){}},0)});
 /* 책장 연동 고리: 맞물림 = 연동함, 끊김 = 연동 안 함 (2026.12.28 Tae) */
 const icl=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,ICL=icl('<path d="M14.17 12.75A3.6 3.6 0 0 0 8.08 10.83L5.00 13.91A3.6 3.6 0 0 0 10.09 19.00L13.17 15.92A3.6 3.6 0 0 0 13.59 15.42M9.83 11.25A3.6 3.6 0 0 0 15.92 13.17L19.00 10.09A3.6 3.6 0 0 0 13.91 5.00L10.83 8.08A3.6 3.6 0 0 0 10.41 8.58"/>'),ICU=icl('<path d="M7.97 10.94L5.00 13.91A3.6 3.6 0 0 0 10.09 19.00L13.06 16.03M16.03 13.06L19.00 10.09A3.6 3.6 0 0 0 13.91 5.00L10.94 7.97"/>');
 function openPlp(){renderPlan();const mp=PACES.find(x=>x.main)||PACES.find(x=>x.id===QID);const c=mp&&document.querySelector(`#pcs section[data-id="${mp.id}"]`);if(!c)return;const k=c.cloneNode(true);k.querySelectorAll(".grip").forEach(x=>x.remove());const b=document.getElementById("plpb");b.innerHTML="";b.appendChild(k);document.getElementById("plpn").textContent=String(PACES.indexOf(mp)+1).padStart(2,"0");
@@ -1521,6 +1534,7 @@ SCR.addEventListener("scroll",()=>document.body.classList.toggle("scrolled",SCR.
 document.getElementById("top").onclick=()=>SCR.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
 const TB={tp:"vp",tc:"vc",tl:"vl",tq:"vq",ts:"vs"};
 Object.keys(TB).forEach(id=>document.getElementById(id).addEventListener("click",()=>{
+ FROMQ=MKMAIN=false;
  for(const t in TB){const on=t===id;if(t==="tq"&&!on){QOPEN=null;QMORE.clear()}document.getElementById(t).setAttribute("aria-selected",on);document.getElementById(TB[t]).hidden=!on}
  if(id==="tc")renderCal();if(id==="tl"){if(!vf.hidden)showForm(false);renderPlan()}if(id==="tq")renderQ();SCR.style.removeProperty("padding-bottom");document.getElementById("top").hidden=id!=="tp"&&id!=="tq";SCR.scrollTo(0,0)}));
 /* 설정 */
@@ -1529,7 +1543,7 @@ try{ST={...ST,...(JSON.parse(localStorage.getItem(SKEY)||"{}")||{})};if(ST.btd!=
 /* ===== i18n ===== */
 const I={
 ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진행률",sw:"장·절 표시",pgo:"지금 읽는 곳으로",s_cv:"책장 장·절 표시",cv_d:"책장에 장·절 수를 보여 줄지 골라 주세요.",cv_on:"표시",cv_off:"표시 안 함",
- note:"진행률은 절 수로 계산해요. 번역마다 절 구분이 조금 다를 수 있어요.",
+ note:"진행률은 절 수로 계산해요.\n번역마다 절 구분이 조금 다를 수 있어요.",
  prev_m:"이전 달",next_m:"다음 달",prev_y:"이전 해",next_y:"다음 해",go:"새 플랜 정하기",add:"새 플랜 추가",back:"뒤로",done:"완료",top:"맨 위로",
  pace:"플랜",pace_ph:"입력",pace_aria:"플랜 이름",start:"시작일",target:"목표일",range:"읽을 범위",freq:"읽을 빈도",amt:"하루 분량",order:"읽을 순서",
  all:"전체",ot:"구약",nt:"신약",daily:"매일",d5:"주5일",d3:"주3일",other:"기타",tbd:"미정",auto:"자동",c1:"1장",c3:"3장",c5:"5장",bible:"성경순",chrono:"연대순",pick:"목록 보기",nm_l:"이름",r_list:"목록에서 선택",
@@ -1556,7 +1570,7 @@ ko:{tab_p:"책장",tab_c:"달력",tab_l:"읽기 계획",tab_s:"설정",ttl:"진�
  pdate:(m,d,w,y)=>`${y}.${pad(m)}.${pad(d)}  ${["일","월","화","수","목","금","토"][w]}`,vref:v=>`${v[0]} · ${v[1]}`,
  s_lang:"언어",s_theme:"테마",s_ver:"버전",q_go:"오늘 날짜로 이동",p_new:"새 플랜",f_save:"저\u00a0 \u00a0장",f_undo:"되돌리기",lk_msg:"대표 플랜으로 설정하고, 책장과 연동했어요.",q_nom:"대표 플랜이 없어요.",q_pick:"대표 플랜 설정",ul_msg:"대표 플랜을 해제했어요.",pd_per:"기간",pd_rng:"범위",pd_frq:"빈도",pd_amt:"분량",pd_ord:"순서",pd_tgt:"목표일",pd_fin:"예상 완독일",rc_s:"다시 계산",hn_h:"통독표",hn_ord:"통독표 순",hn:"1년 통독",hn_src:"출처 :\u00a0\u00a0낮은마음하나교회",pl_behind:n=>`${n}일 늦어졌어요.`,pl_start:d=>`${d}에 시작해요.`,q_today:"오늘",jch:(c,t)=>`${c} / ${t}장`,q_more:"더 보기",q_less:"접기",undo:"되돌리기",q_prog:(n,t)=>`${t}일 중 ${n}일째`,q_ahead:n=>`${n}일 앞서 가고 있어요.`,q_onp:"딱 맞게 가고 있어요!",q_behind:n=>`${n}일 늦어졌어요. 천천히 가요.`,q_tgt:n=>`목표일보다 ${n}일 늦어요.`,r_fsz:"글씨 크기",g_esv:"영어 성경 (ESV)",r_esv:"ESV 연결",esv_save:"저장",esv_test:"연결 테스트",esv_vc:"절 수 확인 (ESV)",esv_copy:"결과 복사",esv_vc_run:(i,n)=>`절 수를 확인하고 있어요. (${i}/${n})`,esv_vc_done:(d,m)=>`확인했어요. 앱 표와 다른 장 ${d}곳`+(m?`, 확인 못 한 장 ${m}곳.`:"."),esv_copied:"복사했어요.",esv_clear:"삭제",esv_note:"ESV 키를 입력해 주세요. Token이라는 글자는 빼도 돼요. 키는 이 기기에만 저장돼요. 개인 용도로만 써 주세요.",esv_ph:"ESV 키",esv_badurl:"https:// 로 시작하는 주소를 넣어 주세요.",esv_set:"설정됨",esv_unset:"미설정",esv_ok:"연결됐어요.",esv_empty:"ESV 키를 입력해 주세요.",esv_saved:"저장했어요.",esv_cleared:"삭제했어요.",esv_wait:"확인 중이에요. 기다려 주세요.",esv_401:"키가 맞지 않아요. 다시 확인해 주세요.",esv_429:"요청 한도를 넘었어요. 잠시 후 다시 해 보세요.",esv_net:"요청을 보내지 못했어요. 이 화면에서 외부 요청이 막혔거나 인터넷 문제일 수 있어요.",v_std:"기본",q_un:"읽을말씀",q_un_e:"To Read",q_rd:"읽은말씀",q_rd_e:"Read",q_y:y=>`${y}년`,q_all:"모두 읽었어요.",q_nop:"플랜을 먼저 만들어 주세요.",q_t:"여정",bl_hint:"읽을 묶음을 순서대로 눌러 주세요. 여러 개를 고를 수 있어요.",bl_clear:"초기화",r_pick:n=>`선택한 ${n}권`,g0:"모세오경",g1:"역사서",g2:"시가서",g3:"대선지서",g4:"소선지서",g5:"복음서",g6:"역사서",g7:"서신서",g8:"예언서",g_acc:"계정",g_data:"데이터",g_noti:"알림",g_gen:"일반",g_bib:"성경",s_votd:"오늘의 말씀",vd2:"두 가지",vd_cap:"함께 볼 영어 역본",vd_none:"없음",v_fail:"ESV 본문을 불러오지 못했어요.",g_plan:"연동",g_app:"앱",r_me:"나의 정보",r_sub:"구독 관리",r_exp:"내보내기",r_imp:"가져오기",r_rst:"초기화",r_nrd:"읽기 알림",r_nrep:"반복",r_ntime:"시간",v_daily:"매일",v_time:"오전 8:00",r_nvs:"오늘의 말씀 알림",r_link:"책장·플랜 연동",r_wk:"한 주의 시작",v_sun:"일요일",v_mon:"월요일",g_disp:"화면",g_reg:"언어 및 지역",r_ver:"앱 버전",r_rate:"평가하기",r_priv:"개인정보 처리방침",r_ctc:"문의하기",pv_none:"계획을 만들 수 없어요. 읽기 계획에서 목표일, 읽을 빈도, 하루 분량을 확인해 주세요.",exp_done:"백업 파일을 내보냈어요.",exp_fail:"백업 파일을 만들지 못했어요. 다시 시도해 주세요.",rc_t:"다시 계산하기",rst_q:"모든 기록을 삭제할까요?",rst_b:"읽은 장, 달력 표시, 플랜이 모두 삭제돼요.<br>설정은 그대로 남고, 되돌릴 수 없어요.",rst_ok:"삭\u00a0 \u00a0제",rst_no:"취\u00a0 \u00a0소",r_dchk:"문구 체크",d_m1:"−1일",d_t0:"오늘",d_p1:"+1일",d_bar:(t,o)=>`문구 체크 중 · ${t} (${o}일)`,g_dev:"개발자",r_bkt:"백업 알림 띄워 보기",dev_lbl:"개발자 모드",rc_d:n=>`남은 ${fmt(n)}장을 어떻게 나눌지 골라 주세요.`,rc_a:n=>`하루 분량 유지 (하루 ${n}장)`,rc_as:d=>`${d}에 다 읽어요.`,rc_b:d=>`목표일 유지 (${d})`,rc_b0:"목표일 유지",rc_bs:n=>`하루 ${n}장씩 읽어요.`,rc_bx_tbd:"목표일이 정해지지 않았어요.",rc_bx_past:"목표일이 지났어요.",rc_undo:"처음 계획으로 되돌리기",rc_none:"남은 장이 없어요.",rc_ok:"적\u00a0 \u00a0용",rc_done:"계획을 다시 계산했어요.",rc_undone:"처음 계획으로 되돌렸어요.",r_bk:"백업 알림",bk_t:"백업할 때가 됐어요.",bk_b:"마지막 백업 후 30일이 지났어요. 백업 파일은 ‘파일’ 앱에 저장해 두세요.",bk_note:"설정 > 알림에서 백업 알림을 끄고 켤 수 있어요.",bk_yt:"1년 동안 백업하지 않았어요.",bk_yb:"마지막 백업 후 1년이 지났어요. 기록을 잃지 않도록 백업 파일을 만들어 두세요.",bk_later:"30일 뒤 알림",bk_now:"지금 백업",imp_q:"가져오면 지금 기록이 백업 내용으로 바뀌어요. 계속할까요?",imp_bad:"백업 파일을 읽을 수 없어요.",pv_chk:"읽음 표시",verL:[["RNKSV","새번역","새번역"],["KRV","개역한글","개역한글"]]},
 en:{tab_p:"Bookshelf",tab_c:"Calendar",tab_l:"Reading Plan",tab_s:"Settings",ttl:"Progress",sw:"Show Chapters and Verses",pgo:"Go to Current Chapter",s_cv:"Chapters & Verses on Bookshelf",cv_d:"Choose whether Bookshelf shows chapter and verse counts.",cv_on:"Show",cv_off:"Hide",
- note:"Progress is measured by verse counts. Verse divisions may differ slightly between translations.",
+ note:"Progress is measured by verse counts.\nVerse divisions vary slightly by translation.",
  prev_m:"Previous month",next_m:"Next month",prev_y:"Previous year",next_y:"Next year",go:"Set a New Plan",add:"Add a New Plan",back:"Back",done:"Done",top:"Back to Top",
  pace:"Plan",pace_ph:"Enter",pace_aria:"Plan name",start:"Start Date",target:"Target Date",range:"Range",freq:"Days per Week",amt:"Chapters per Day",order:"Order",
  all:"All",ot:"OT",nt:"NT",daily:"Daily",d5:"5 Days",d3:"3 Days",other:"Other",tbd:"TBD",auto:"Auto",c1:"1 ch",c3:"3 ch",c5:"5 ch",bible:"Book",chrono:"Chrono",pick:"From List",nm_l:"Name",r_list:"From List",
@@ -1594,7 +1608,7 @@ function vdSet(c){ST.vd2={ko:"KJV",en:"",...(ST.vd2||{})};ST.vd2[ST.lang]=c;try{
 document.addEventListener("click",e=>{const n=e.target.closest("#vdn [data-vd]");if(n){if(n.dataset.vd==="1")vdSet("");else if(!vdGet()){const c=VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok()&&VER[c].l!==VER[PRIM[ST.lang]].l)||VORD.find(c=>c!==PRIM[ST.lang]&&VER[c].ok());vdSet(c||"")}return}
  const b=e.target.closest("#so-v2 [data-v2]");if(b&&!b.disabled)vdSet(b.dataset.v2)});
 function verUI(){vdUI();const L=I[ST.lang].verL,sl=VSEL[ST.lang]||0;document.getElementById("svv").textContent=L[sl][2];document.getElementById("so-v").innerHTML=L.map((v,i)=>`<button data-ver="${i}" aria-pressed="${i===sl}"${i!==sl?" disabled":""}><span class="vtl"><i class="vtb">${v[0]}</i><span>${v[1]}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7"/></svg></button>`).join("")}
-const APPV="0.142",CONTACT="euntaestudio@gmail.com";
+const APPV="0.143",CONTACT="euntaestudio@gmail.com";
 function applyBar(){}
 let vtn=0,vtt;const VF=document.getElementById("appv");VF.addEventListener("touchend",e=>{e.preventDefault();devTap()},{passive:false});VF.addEventListener("click",devTap);function devTap(){vtn++;clearTimeout(vtt);vtt=setTimeout(()=>{vtn=0},2000);if(vtn>=7){vtn=0;ST.dev=!ST.dev;try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(x){}applySt();showNote(tr(ST.dev?"dev_on":"dev_off"))}}
 document.getElementById("appv").textContent="ver "+APPV+(ST.dev?"  ·  "+tr("dev_lbl"):"");
@@ -1807,11 +1821,11 @@ function renderQ(){
  const card=document.getElementById("qcard"),sel=document.getElementById("qsel");sel.hidden=true;sel.innerHTML="";
  const HD=r=>`<div class="hd"><span class="hn">JOURNEY</span>${r||""}</div>`;
  if(!PACES.length){card.innerHTML=`<section class="jh">${HD()}<p class="jnone">${tr("q_nop")}</p></section>`;return}
- if(!PACES.some(x=>x.main)){card.innerHTML=`<section class="jh">${HD()}<p class="jnone">${tr("q_nom")}</p><button class="fbt pri jpick" id="jpick">${tr("q_pick")}</button></section>`;document.getElementById("jpick").onclick=()=>document.getElementById("tl").click();return}
+ if(!PACES.some(x=>x.main)){card.innerHTML=`<section class="jh">${HD()}<p class="jnone">${tr("q_nom")}</p><button class="fbt pri jpick" id="jpick">${tr("q_pick")}</button></section>`;document.getElementById("jpick").onclick=()=>{document.getElementById("tl").click();openForm();FROMQ=true;MKMAIN=true};return}
  const p=qcur();QID=p.id;
  const days=planDays(p);
  const pi=PACES.indexOf(p),pnm=escH(paceTitle(p,pi));
- const pcH=PACES.length>1?`<button class="jpn" id="qpn" aria-haspopup="listbox" aria-expanded="false"><span>${pnm}</span>${CHV(12)}</button><div class="qmenu" id="qmenu" role="listbox" hidden>${PACES.map((x,i)=>`<button role="option" data-q="${x.id}" aria-selected="${x.id===p.id}">${escH(paceTitle(x,i))}</button>`).join("")}<button class="qview" data-view="1">${tr("q_view")}</button></div>`:`<button class="jpn jpn1" id="qpn1">${pnm}</button>`;
+ const pcH=`<button class="jpn jpn1" id="qpn1">${pnm}</button>`;
  if(!days.length){card.innerHTML=`<section class="jh">${HD(`<div class="jpw">${pcH}</div>`)}<p class="jnone">${tr("pv_none")}</p></section>`;return}
  const wk=WD,un=[],rd=[];days.forEach(d=>(isDone(p,d)?rd:un).push(d));
  const nx=un[0];
@@ -1881,12 +1895,8 @@ document.getElementById("esvx").onclick=async()=>{const k=esvClean(document.getE
  o.textContent=(L.length?L.join("\n"):"-")+"\n\nESV_VC="+JSON.stringify(A);o.hidden=false;cp.hidden=false;esvMsg(tr("esv_vc_done",L.length-miss,miss))};
 document.getElementById("esvcp").onclick=()=>{const t=document.getElementById("esvo").textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>esvMsg(tr("esv_copied")),()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("esvo"));const s=getSelection();s.removeAllRanges();s.addRange(r)})};
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setTimeout(esvUI)));esvUI();
-document.addEventListener("click",e=>{const m=document.getElementById("qmenu");if(m&&!m.hidden&&!e.target.closest("#qmenu,#qpn")){m.hidden=true;const b=document.getElementById("qpn");if(b)b.setAttribute("aria-expanded","false")}});
 document.getElementById("qcard").addEventListener("toggle",e=>{const g=e.target.dataset&&e.target.dataset.g;if(!g||!QOPEN)return;e.target.open?QOPEN.add(g):QOPEN.delete(g)},true);
 document.getElementById("qcard").addEventListener("click",e=>{
- const pb=e.target.closest("#qpn");if(pb){const m=document.getElementById("qmenu");m.hidden=!m.hidden;pb.setAttribute("aria-expanded",!m.hidden);return}
- if(e.target.closest("[data-view]")){document.getElementById("qmenu").hidden=true;openPlp();return}
- const qb=e.target.closest("[data-q]");if(qb){const t=PACES.find(x=>x.id===qb.dataset.q);QID=t.id;QOPEN=null;QMORE.clear();/* 여정에서 고른 플랜이 대표(연동) 플랜 (2026.12.30 Tae) */const moved=!t.main;if(moved){PACES.forEach(x=>x.main=x===t);adapt(t);savePaces();renderPlan();pgoUI()}renderQ();if(moved)showNote(tr("lk_msg"),"lk");return}
  const jb=e.target.closest(".jump[data-qto]");if(jb){const t=document.getElementById(jb.dataset.qto==="R"?"qsR":"qsU");if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
  const mb=e.target.closest(".qmore");if(mb){const k=mb.dataset.more;const was=QMORE.has(k);was?QMORE.delete(k):QMORE.add(k);renderQ();if(was){const t=document.getElementById(k==="U"?"qsU":"qsR");if(t)t.scrollIntoView({block:"start"})}return}
  if(e.target.closest("#qgo")){const p=qcur();if(!p)return;const days=planDays(p),d=days.find(x=>x.k>=todayK)||days[days.length-1];if(!d)return;
@@ -1934,7 +1944,7 @@ function renderPlan(){
  document.getElementById("pnew").hidden=!has;
  const DT=[tr("pd_per"),tr("pd_rng"),tr("pd_ord"),tr("pd_frq"),tr("pd_amt")];
  document.getElementById("pcs").innerHTML=PACES.map((p,i)=>{const L=paceLines(p),lk=linked(p),v=pctOf(p),st=planMsg(p);
-  const rows=L.map((t,j)=>j===L.wide?`<dt class="d3">${tr("pd_fin")}</dt><dd>${t}</dd>`:`<dt>${jl(DT[j]||"")}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
+  const rows=L.map((t,j)=>j===L.wide?(ST.lang==="ko"?`<dt>${jl("완독")}</dt><dd>${t} 예상</dd>`:`<dt class="d3">${tr("pd_fin")}</dt><dd>${t}</dd>`):`<dt>${jl(DT[j]||"")}</dt><dd>${j===0?t.replace(/ (\([^)]*\))$/,' <span class="pdm">$1</span>'):t}</dd>`).join("");
   return `<section class="psc pl2" data-id="${p.id}"><div class="pth2"><span class="pno">${jl(tr("nm_l"))}</span><h2>${escH(paceTitle(p,i))}</h2><button class="pchip${p.main?" on":""}" data-set="${p.id}" aria-pressed="${!!p.main}" aria-label="${p.main?tr("main_off"):tr("main_on")}">${p.main?ICL:ICU}</button>${multi?`<button class="ib grip" data-drag="${p.id}" aria-label="${tr("drag")}">${ICG}</button>`:""}</div><dl class="pdl">${rows}</dl><div class="pbar${lk?"":" off"}"><i style="width:${v}%"></i></div><div class="pst"><span>${st}</span><span class="lt${lk?" on":""}">${v.toFixed(1)}\u00a0%</span></div><div class="pft"><div><button class="plk" data-rc="${p.id}">${tr("rc_s")}</button><i></i><button class="plk" data-edit="${p.id}">${tr("edit")}</button><i></i><button class="plk del" data-del="${p.id}">${tr("del")}</button></div></div></section>`}).join("");
 }
 let HIST=[],LASTP=null,HT=0,UNDOING=false;
@@ -2005,7 +2015,9 @@ const endDrag=()=>{if(!DRAG)return;const {idx,to}=DRAG;DRAG=null;if(to!==idx){co
 pcs.addEventListener("pointerup",endDrag);pcs.addEventListener("pointercancel",endDrag);
 pcs.addEventListener("keydown",e=>{const h=e.target.closest("[data-drag]");if(!h||(e.key!=="ArrowUp"&&e.key!=="ArrowDown"))return;e.preventDefault();
  const i=PACES.findIndex(x=>x.id===h.dataset.drag),j=i+(e.key==="ArrowUp"?-1:1);if(j<0||j>=PACES.length)return;const [m]=PACES.splice(i,1);PACES.splice(j,0,m);savePaces();renderPlan();pcs.querySelector(`[data-drag="${m.id}"]`).focus()});
-document.getElementById("fb").onclick=()=>showForm(false);
+let FROMQ=false,MKMAIN=false;
+const backForm=()=>{showForm(false);if(FROMQ)document.getElementById("tq").click()};
+document.getElementById("fb").onclick=backForm;
 const closeCf=()=>{cf.classList.remove("on");DEL=null};
 const rcp=document.getElementById("rcp");let RCID=null,RCX=null,RCO=null;
 function openRc(id){const p=PACES.find(x=>x.id===id);if(!p)return;RCID=id;RCX=reBase(p);RCO=null;
@@ -2062,8 +2074,8 @@ document.getElementById("pok").onclick=()=>{
  if(PL.freq==="x"&&!okInt(PL.freqX,1,7)){document.getElementById("ph").textContent=tr("h_f");return}
  if(PL.amt==="x"&&!okInt(PL.amtX,1,30)){document.getElementById("ph").textContent=tr("h_a");return}
  if(!PL.target){document.getElementById("ph").textContent=tr("h_t");return}
- if(EDIT){PACES=PACES.map(x=>{if(x.id!==EDIT)return x;const n={...PL,id:x.id,main:x.main,av:1};if(schedChg(x,PL)){delete n.re;delete n.rePrev;delete n.hasPrev;if(PD[x.id])remapPD(n,planDays(x).filter(d=>PD[x.id][d.k]))}if(schedChg(x,PL))adapt(n,n.start>=dKey());return n})}else{const n={...PL,av:1,id:"p"+Date.now()+Math.random().toString(36).slice(2,6),main:PACES.length===0};delete n.fr;PACES.push(n);adapt(n,true)}
- savePaces();renderPlan();showForm(false)};
+ if(EDIT){PACES=PACES.map(x=>{if(x.id!==EDIT)return x;const n={...PL,id:x.id,main:x.main,av:1};if(schedChg(x,PL)){delete n.re;delete n.rePrev;delete n.hasPrev;if(PD[x.id])remapPD(n,planDays(x).filter(d=>PD[x.id][d.k]))}if(schedChg(x,PL))adapt(n,n.start>=dKey());return n})}else{const n={...PL,av:1,id:"p"+Date.now()+Math.random().toString(36).slice(2,6),main:PACES.length===0||MKMAIN};delete n.fr;PACES.push(n);adapt(n,true)}
+ savePaces();renderPlan();const mk=MKMAIN&&!EDIT;pgoUI();backForm();if(mk)showNote(tr("lk_msg"),"lk")};
 let dpF="s",dy=0,dm=0;
 const closeDp=()=>{dp.classList.remove("on");document.getElementById("ps").classList.remove("act");document.getElementById("pt").classList.remove("act");fillPl()};
 function placeDp(){const c=dp.querySelector(".card");c.style.top=c.style.left=c.style.width=c.style.maxHeight=c.style.paddingBottom=""}
