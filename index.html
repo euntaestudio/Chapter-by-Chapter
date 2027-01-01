@@ -1114,6 +1114,11 @@ html[lang=ko] #vp .bsec .jl h2{top:1px}html[lang=ko] #qsU .jl h2,html[lang=ko] #
 #vp#vp .jl[data-jt]{padding-bottom:9.75px!important}html[lang=en] #vp#vp .jl[data-jt]{padding-bottom:8.5px!important}
 #vq#vq #qsU .jl .jjp .cv,#vq#vq #qsR .jl .jjp .cv{top:-.7px!important}
 #vp#vp .jl .jjp,#vq#vq .jl .jjp{padding-left:8px}
+/* 여정 맨 끝의 접기·더 보기는 위아래 여백이 같게 */
+main#scr#scr:has(#vq:not([hidden]) #qsR .qmore){padding-bottom:calc(29px + env(safe-area-inset-bottom,0px))!important}
+html #vf#vf#vf #pre:not(:empty)~#fix[hidden]+.fnote[data-t=fnote]:not([hidden]){margin-top:0!important}
+/* 아이폰 상단 띠에 고정 제목이 잘리지 않게 12 아래에 둬요 */
+html #vq .lv1,html #vp .lv1{top:calc(env(safe-area-inset-top,0px) + 12px)!important;box-shadow:0 -12px 0 var(--bg)}
 main#scr#scr:has(#vf:not([hidden]) #hsrc[hidden]){padding-bottom:calc(48px + env(safe-area-inset-bottom,0px))!important}
 #vp#vp p.note{margin-top:7.8px!important}
 #vs#vs #verf{position:relative;top:-5.35px}
@@ -2068,9 +2073,11 @@ function numIn(id,key,a,b){const el=document.getElementById(id);let last="";
  el.addEventListener("input",()=>{let v=el.value.replace(/\D/g,"");if(v&&(!okInt(v,a,b))){v=okInt(v.slice(-1),a,b)&&String(b).length===1?v.slice(-1):last}el.value=v;last=v;PL[key]=v;if(id==="pax")el.style.width=Math.max(1,v.length)+"ch";{const t=preText(PL);if(t)document.getElementById("pre").textContent=t}document.getElementById("ph").textContent=""});
  el.addEventListener("focus",()=>{last=el.value});
  el.addEventListener("keydown",e=>{if(e.key==="Enter")el.blur()});
- el.addEventListener("blur",()=>{const code=key==="freqX"?"f":"a";if(EDX!==code)return;EDX=null;const k=key==="freqX"?"freq":"amt";if(!el.value)PL[k]=PRV[code];fillPl()})}
+ el.addEventListener("blur",()=>{const code=key==="freqX"?"f":"a";const k=key==="freqX"?"freq":"amt";let ch=false;if(!el.value&&PL[k]==="x"){PL[k]=PRV[code];ch=true}if(EDX===code){EDX=null;ch=true}if(ch)fillPl()})}
 numIn("pfx","freqX",1,7);numIn("pax","amtX",1,30);
-document.addEventListener("pointerdown",e=>{const a=document.activeElement;if(a&&a.matches&&a.matches(".xin input,.pni")&&!e.target.closest(".xin,.pni"))a.blur()},true);
+document.addEventListener("pointerdown",e=>{const a=document.activeElement;if(a&&a.matches&&a.matches(".xin input,.pni")&&!e.target.closest(".xin,.pni")){const b=e.target.closest("button");if(!b){a.blur();return}
+ /* 버튼은 눌린 뒤에 키패드를 닫아요. 먼저 닫으면 화면이 움직여 다른 버튼이 눌려요. */
+ b.addEventListener("mousedown",v=>v.preventDefault(),{once:true});b.addEventListener("click",()=>setTimeout(()=>{if(document.activeElement===a)a.blur()},0),{once:true})}},true);
 document.getElementById("pok").onclick=()=>{
  if(PL.freq==="x"&&!okInt(PL.freqX,1,7)){document.getElementById("ph").textContent=tr("h_f");return}
  if(PL.amt==="x"&&!okInt(PL.amtX,1,30)){document.getElementById("ph").textContent=tr("h_a");return}
