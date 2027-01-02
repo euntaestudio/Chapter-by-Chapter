@@ -465,7 +465,7 @@ html[lang=en] #vp .jl h2{letter-spacing:0}
 #vp .bn b{font-size:15px;line-height:1.5;font-weight:500;color:var(--ink)}
 #vp .bn i{font-style:normal;font-size:12px;line-height:1.5;color:var(--mute);margin-left:6px}
 #vp details.bk>summary .meta{font-size:12px!important;line-height:1.5!important;font-weight:400!important;color:var(--mute);margin:0}
-#vp details.bk>summary .meta.on{color:var(--acc)}
+#vp details.bk>summary .meta{font-variant-numeric:tabular-nums}#vp details.bk>summary .meta b{display:inline-block;min-width:calc(2ch + .8px);text-align:right;font-weight:inherit}#vp details.bk>summary .meta.on{color:var(--acc)}
 #vp .bkb{display:none;margin:-6px 0 0 36px;height:1px;background:var(--line);position:relative}
 #vp details.bk[open] .bkb{display:block}
 #vp .bkb i{position:absolute;left:0;top:0;height:1px;background:var(--acc)}
@@ -1401,7 +1401,7 @@ function render(){
 function update(){
  document.querySelectorAll("#list .c").forEach(el=>{const v=String(isOn(+el.dataset.b,+el.dataset.c));if(el.getAttribute("aria-pressed")!==v)el.setAttribute("aria-pressed",v)});
  for(let b=0;b<66;b++){const s=bookStat(b);
-  const mm=document.getElementById("m"+b);mm.textContent=`${s.ch} / ${s.tc}`;mm.classList.toggle("on",s.ch>0);document.getElementById("bb"+b).style.width=(s.ch/s.tc*100)+"%";
+  const mm=document.getElementById("m"+b);mm.innerHTML=`<b>${s.ch}</b> / <b>${s.tc}</b>`;mm.classList.toggle("on",s.ch>0);document.getElementById("bb"+b).style.width=(s.ch/s.tc*100)+"%";
   document.getElementById("n"+b).textContent=tr("cnt",s.tc,fmt(s.tv));
   document.getElementById("d"+b).classList.toggle("done",s.ch===s.tc);
   document.querySelector(`[data-all="${b}"]`).textContent=s.ch===s.tc?tr("clearall"):tr("markall");}
