@@ -2178,5 +2178,17 @@ window.addEventListener("pageshow",dayTick);setInterval(dayTick,60000);
 try{migAuto();migChr();mergePD();adaptAll()}catch(e){ONE=true}applyLang();view();document.getElementById("tq").click();setTimeout(bkCheck,600);
 </script>
 <script>(function(){var t=0;document.addEventListener("touchend",function(e){var n=Date.now();if(n-t<350&&e.cancelable&&!e.target.closest("input,textarea,select,button,summary,a,label,[role],[data-jt]"))e.preventDefault();t=n},{passive:false})})();</script><script>if("serviceWorker" in navigator&&isSecureContext){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}</script>
+<script>
+(()=>{const S=document.getElementById("scr"),V=document.getElementById("vq"),N=document.querySelector("nav.tabs");
+const fit=()=>{const b=V.hidden?null:[...V.querySelectorAll("#qsR .qmore")].pop();
+ if(!b||!b.offsetHeight){if(S.dataset.qend){S.style.removeProperty("padding-bottom");delete S.dataset.qend}return}
+ const st=getComputedStyle(b),glyph=(b.offsetHeight-parseFloat(st.fontSize))/2+1.5;
+ const below=S.scrollHeight-(b.getBoundingClientRect().bottom-S.getBoundingClientRect().top+S.scrollTop);
+ const want=N.offsetHeight+29-glyph,pad=parseFloat(getComputedStyle(S).paddingBottom),next=Math.max(0,pad+want-below);
+ if(Math.abs(next-pad)>.6){S.style.setProperty("padding-bottom",next+"px","important");S.dataset.qend=1}};
+let q=0;const run=()=>{if(!q){q=1;requestAnimationFrame(()=>{q=0;fit()})}};
+new MutationObserver(run).observe(V,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
+addEventListener("resize",run);S.addEventListener("scrollend",run);document.fonts&&document.fonts.ready.then(run);run()})();
+</script>
 </body>
 </html>
